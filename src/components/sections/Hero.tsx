@@ -42,7 +42,7 @@ export default function Hero() {
             <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
               <Link
                 href="#projects"
-                className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 hover:bg-[#f7a487] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
+                className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
               >
                 Explore my work
                 <ArrowRight

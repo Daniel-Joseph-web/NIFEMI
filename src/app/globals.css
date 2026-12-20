@@ -6,9 +6,12 @@
   --color-muted: #746d68;
   --color-paper: #f7f3ef;
   --color-line: #e7ddd6;
-  --color-navy: #191817;
-  --color-accent: #ed8564;
-  --color-accent-strong: #a84932;
+  --color-navy: #14202a;
+  --color-accent: #4f6f86;
+  --color-accent-strong: #3d5a70;
+  --color-accent-light: #a9c3d4;
+  --color-accent-soft: #e7eef2;
+  --color-accent-hover: #54768d;
 }
 
 :root {
@@ -24,21 +27,21 @@ body {
 }
 
 ::selection {
-  background: #f4c0ae;
-  color: #191817;
+  background: #d5e3eb;
+  color: #1c1a18;
 }
 
 .hero-editorial {
   background-color: #f7f3ef;
   background-image: radial-gradient(
     ellipse 38% 52% at 73% 48%,
-    rgb(237 133 100 / 8%),
+    rgb(79 111 134 / 9%),
     transparent 72%
   );
 }
 
 .hero-gradient-text {
-  background-image: linear-gradient(100deg, #a84932 0%, #ed8564 56%, #c86549 100%);
+  background-image: linear-gradient(100deg, #3d5a70 0%, #5c7e96 56%, #4f6f86 100%);
   background-clip: text;
   color: transparent;
   -webkit-background-clip: text;
@@ -49,7 +52,7 @@ body {
   background-image: linear-gradient(
     90deg,
     rgb(28 26 24 / 4%),
-    rgb(168 73 50 / 15%) 52%,
+    rgb(79 111 134 / 15%) 52%,
     rgb(28 26 24 / 4%)
   );
   background-clip: text;
@@ -61,9 +64,9 @@ body {
 .hero-glow {
   background: radial-gradient(
     ellipse at 50% 46%,
-    rgb(237 133 100 / 30%) 0%,
-    rgb(237 133 100 / 14%) 44%,
-    rgb(237 133 100 / 0%) 74%
+    rgb(79 111 134 / 30%) 0%,
+    rgb(79 111 134 / 14%) 44%,
+    rgb(79 111 134 / 0%) 74%
   );
   filter: blur(9px);
 }

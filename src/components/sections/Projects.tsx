@@ -11,7 +11,7 @@ export default function Projects() {
       className="scroll-mt-20 bg-navy py-16 text-white sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <ScrollReveal className="flex items-center gap-4 text-[10px] font-extrabold uppercase tracking-[0.19em] text-accent sm:text-xs">
+        <ScrollReveal className="flex items-center gap-4 text-[10px] font-extrabold uppercase tracking-[0.19em] text-accent-light sm:text-xs">
           <span>01 / Work in progress</span>
           <span aria-hidden="true" className="h-px flex-1 bg-white/15" />
           <span className="hidden text-white/40 sm:inline">Learning notes</span>
@@ -30,7 +30,7 @@ export default function Projects() {
               href="https://github.com/nifemiosadare26-glitch"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 hover:bg-[#f7a487] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="group mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
             >
               Find me on GitHub
               <ArrowUpRight
@@ -56,7 +56,7 @@ export default function Projects() {
                     delay={0.1 + index * 0.08}
                     amount={0.35}
                   >
-                    <span className="font-serif text-2xl leading-none text-accent/80 sm:text-3xl">
+                    <span className="font-serif text-2xl leading-none text-accent-light sm:text-3xl">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-sm font-semibold tracking-[-0.015em] text-white/85 sm:text-base">
