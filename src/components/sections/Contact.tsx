@@ -51,7 +51,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-bold text-white/75 transition-colors hover:border-accent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="text-[10px] font-extrabold text-accent">{initials}</span>
+                  <span className="neumorphic-social-glyph">{initials}</span>
                   {label}
                   <ArrowUpRight size={13} aria-hidden="true" />
                 </a>

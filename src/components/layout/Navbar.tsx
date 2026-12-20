@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import BrandMark from "@/components/brand/BrandMark";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
@@ -34,8 +35,9 @@ export default function Navbar() {
           href="#home"
           onClick={closeMenu}
           aria-label="Nifemi Osadare, home"
-          className="group inline-flex items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
+          <BrandMark />
           <span className="text-lg font-extrabold uppercase leading-none tracking-[-0.055em] sm:text-xl">
             Nifemi<span className="text-accent">.</span>
           </span>
@@ -68,7 +70,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          className="neumorphic-menu-button inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
         >
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>

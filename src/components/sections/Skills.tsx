@@ -55,7 +55,7 @@ export default function Skills() {
               className="grid gap-4 py-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-start sm:py-7"
             >
               <div className="flex items-center gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-accent-strong">
+                <span className="neumorphic-light-well flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-accent-strong">
                   <Icon size={19} aria-hidden="true" />
                 </span>
                 <div>

@@ -55,6 +55,75 @@ body {
   transform: translateY(0);
 }
 
+.neumorphic-mark {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #252321, #151413);
+  box-shadow:
+    6px 6px 12px rgb(0 0 0 / 48%),
+    -3px -3px 9px rgb(255 255 255 / 6%),
+    inset 1px 1px 2px rgb(255 255 255 / 9%),
+    inset -2px -2px 3px rgb(0 0 0 / 42%);
+}
+
+.neumorphic-mark::before {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: 9px;
+  box-shadow:
+    inset 2px 2px 3px rgb(0 0 0 / 25%),
+    inset -1px -1px 3px rgb(255 255 255 / 3%);
+  content: "";
+  pointer-events: none;
+}
+
+.neumorphic-menu-button {
+  border: 1px solid rgb(255 255 255 / 8%);
+  background: linear-gradient(145deg, #252321, #151413);
+  box-shadow:
+    4px 4px 8px rgb(0 0 0 / 42%),
+    -2px -2px 7px rgb(255 255 255 / 5%),
+    inset 1px 1px 2px rgb(255 255 255 / 7%);
+}
+
+.neumorphic-menu-button:active {
+  box-shadow:
+    inset 3px 3px 6px rgb(0 0 0 / 48%),
+    inset -2px -2px 5px rgb(255 255 255 / 4%);
+}
+
+.neumorphic-light-well {
+  background: linear-gradient(145deg, #fffaf7, #eee7e1);
+  box-shadow:
+    5px 5px 11px rgb(165 146 134 / 22%),
+    -4px -4px 10px rgb(255 255 255 / 95%),
+    inset 1px 1px 2px rgb(255 255 255 / 85%);
+}
+
+.neumorphic-social-glyph {
+  display: inline-grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #242220, #151413);
+  box-shadow:
+    3px 3px 6px rgb(0 0 0 / 40%),
+    -2px -2px 5px rgb(255 255 255 / 5%),
+    inset 1px 1px 2px rgb(255 255 255 / 6%);
+  color: #ed8564;
+  font-size: 10px;
+  font-weight: 800;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
