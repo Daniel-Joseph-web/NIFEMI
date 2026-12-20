@@ -1,4 +1,5 @@
 import { BrainCircuit, CircuitBoard, Code, GitBranch } from "lucide-react";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 const groups = [
   {
@@ -33,7 +34,7 @@ export default function Skills() {
     <section id="skills" className="scroll-mt-20 bg-[#f1ebe5] py-20 sm:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+          <ScrollReveal direction="left">
             <p className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-accent-strong sm:text-xs">
               <span className="h-px w-8 bg-accent-strong" />
               03 / Areas of focus
@@ -41,18 +42,20 @@ export default function Skills() {
             <h2 className="mt-5 text-balance font-serif text-4xl font-normal tracking-[-0.055em] text-ink sm:text-5xl">
               What I&apos;m learning.
             </h2>
-          </div>
-          <p className="max-w-lg text-sm leading-7 text-muted sm:text-base">
+          </ScrollReveal>
+          <ScrollReveal className="max-w-lg text-sm leading-7 text-muted sm:text-base" direction="right" delay={0.08}>
             These are the subjects I&apos;m exploring and practicing—not
             proficiency scores. I&apos;m focused on strong fundamentals.
-          </p>
+          </ScrollReveal>
         </div>
 
         <div className="mt-10 divide-y divide-line border-y border-line">
           {groups.map(({ title, icon: Icon, topics }, index) => (
-            <div
+            <ScrollReveal
               key={title}
               className="grid gap-4 py-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-start sm:py-7"
+              delay={index * 0.075}
+              amount={0.3}
             >
               <div className="flex items-center gap-4">
                 <span className="neumorphic-light-well flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-accent-strong">
@@ -75,7 +78,7 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

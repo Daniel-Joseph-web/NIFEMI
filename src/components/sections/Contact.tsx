@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SocialLogo from "@/components/brand/SocialLogo";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 const socialLinks = [
   {
@@ -20,7 +21,7 @@ export default function Contact() {
     <footer id="contact" className="scroll-mt-20 bg-navy text-white">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-20">
-          <div className="max-w-2xl">
+          <ScrollReveal className="max-w-2xl" direction="left">
             <p className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-accent sm:text-xs">
               <span className="h-px w-8 bg-accent" />
               04 / Contact
@@ -32,9 +33,9 @@ export default function Contact() {
               I&apos;m happy to connect with engineers, mentors, recruiters, and
               fellow learners who are curious about technology.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal direction="right" delay={0.08}>
             <a
               href="mailto:nifemiosadare26@gmail.com"
               aria-label="Email Nifemi at nifemiosadare26@gmail.com"
@@ -60,10 +61,10 @@ export default function Contact() {
                 </a>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:text-[10px]">
+        <ScrollReveal className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:text-[10px]" delay={0.1}>
           <Link
             href="#home"
             className="w-fit font-extrabold text-white/75 transition-colors hover:text-accent"
@@ -71,7 +72,7 @@ export default function Contact() {
             NIFEMI OSADARE
           </Link>
           <p>Embedded systems · AI · connected devices</p>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

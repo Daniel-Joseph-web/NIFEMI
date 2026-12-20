@@ -1,3 +1,5 @@
+import ScrollReveal from "@/components/motion/ScrollReveal";
+
 const focusAreas = [
   "Embedded systems",
   "C / C++ and Python",
@@ -19,16 +21,18 @@ export default function About() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
           <div>
-            <p className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-accent-strong sm:text-xs">
-              <span className="h-px w-8 bg-accent-strong" />
-              02 / About
-            </p>
-            <h2 className="mt-5 text-balance font-serif text-4xl font-normal leading-[1.08] tracking-[-0.055em] text-ink sm:text-5xl">
-              Curious about how things work.
-            </h2>
+            <ScrollReveal direction="left">
+              <p className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-accent-strong sm:text-xs">
+                <span className="h-px w-8 bg-accent-strong" />
+                02 / About
+              </p>
+              <h2 className="mt-5 text-balance font-serif text-4xl font-normal leading-[1.08] tracking-[-0.055em] text-ink sm:text-5xl">
+                Curious about how things work.
+              </h2>
+            </ScrollReveal>
           </div>
 
-          <div className="max-w-[710px]">
+          <ScrollReveal className="max-w-[710px]" direction="right" delay={0.08}>
             <p className="text-base leading-8 text-muted sm:text-lg sm:leading-9">
               I&apos;m a Computer Engineering student at Obafemi Awolowo
               University, drawn to the point where code meets circuits. I&apos;m
@@ -63,11 +67,11 @@ export default function About() {
                 ))}
               </ul>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         <div className="mt-20 border-t border-line pt-10 sm:mt-24 sm:pt-12">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <ScrollReveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-accent-strong sm:text-xs">
                 How I learn
@@ -79,16 +83,18 @@ export default function About() {
             <p className="max-w-sm text-sm leading-6 text-muted">
               A simple process for taking an idea from question to prototype.
             </p>
-          </div>
+          </ScrollReveal>
 
           <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((step) => (
+            {process.map((step, index) => (
               <li key={step.number} className="border-t border-line pt-4">
-                <span className="text-xs font-bold tabular-nums text-accent-strong">
-                  {step.number}
-                </span>
-                <h4 className="mt-3 text-lg font-extrabold text-ink">{step.title}</h4>
-                <p className="mt-1 text-sm leading-6 text-muted">{step.text}</p>
+                <ScrollReveal delay={index * 0.08} amount={0.35}>
+                  <span className="text-xs font-bold tabular-nums text-accent-strong">
+                    {step.number}
+                  </span>
+                  <h4 className="mt-3 text-lg font-extrabold text-ink">{step.title}</h4>
+                  <p className="mt-1 text-sm leading-6 text-muted">{step.text}</p>
+                </ScrollReveal>
               </li>
             ))}
           </ol>

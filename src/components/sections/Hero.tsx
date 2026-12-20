@@ -6,6 +6,7 @@ import {
   AnimatedHeroTitle,
   AnimatedHeroWatermark,
 } from "@/components/motion/HeroMotion";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 export default function Hero() {
   return (
@@ -22,7 +23,10 @@ export default function Hero() {
         <div className="relative grid items-center gap-1 py-8 sm:gap-4 sm:py-10 lg:min-h-[min(780px,calc(100svh-124px))] lg:grid-cols-[0.88fr_1.12fr] lg:gap-0 lg:py-4">
           <AnimatedHeroWatermark />
 
-          <div className="relative z-10 order-1 max-w-[550px] py-5 sm:py-8 lg:order-none lg:py-24 lg:pr-3">
+          <ScrollReveal
+            className="relative z-10 order-1 max-w-[550px] py-5 sm:py-8 lg:order-none lg:py-24 lg:pr-3"
+            direction="left"
+          >
             <p className="inline-flex items-center gap-2.5 text-[10px] font-extrabold uppercase tracking-[0.19em] text-accent-strong sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-strong" />
               Embedded systems &amp; AI
@@ -58,9 +62,13 @@ export default function Hero() {
             <p className="mt-8 text-[9px] font-bold uppercase tracking-[0.17em] text-muted sm:mt-10 sm:text-[10px]">
               Computer Engineering · Obafemi Awolowo University
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="relative z-10 order-2 mx-auto w-full max-w-[600px] lg:order-none lg:ml-auto lg:mr-0 lg:self-end">
+          <ScrollReveal
+            className="relative z-10 order-2 mx-auto w-full max-w-[600px] lg:order-none lg:ml-auto lg:mr-0 lg:self-end"
+            direction="right"
+            delay={0.12}
+          >
             <div className="absolute left-1/2 top-[13%] aspect-square w-[75%] -translate-x-1/2">
               <AnimatedHeroGlow />
             </div>
@@ -85,7 +93,7 @@ export default function Hero() {
                 OAU · Computer Engineering
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
