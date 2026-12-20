@@ -33,11 +33,29 @@ body {
 
 .hero-editorial {
   background-color: #f7f3ef;
-  background-image: radial-gradient(
-    ellipse 38% 52% at 73% 48%,
-    rgb(79 111 134 / 9%),
-    transparent 72%
-  );
+  background-image:
+    radial-gradient(
+      ellipse 38% 52% at 73% 48%,
+      rgb(79 111 134 / 9%),
+      transparent 72%
+    ),
+    linear-gradient(180deg, #f7f3ef 0%, #e7eef2 100%);
+}
+
+.about-editorial {
+  background-image: linear-gradient(180deg, #e7eef2 0%, #f7f3ef 100%);
+}
+
+.projects-editorial {
+  background-image: linear-gradient(180deg, #f7f3ef 0%, #14202a 5%, #14202a 100%);
+}
+
+.skills-editorial {
+  background-image: linear-gradient(180deg, #14202a 0%, #e7eef2 7%, #e7eef2 100%);
+}
+
+.contact-editorial {
+  background-image: linear-gradient(180deg, #e7eef2 0%, #14202a 7%, #14202a 100%);
 }
 
 .hero-gradient-text {
@@ -98,7 +116,7 @@ body {
   flex: 0 0 auto;
   border: 1px solid rgb(255 255 255 / 7%);
   border-radius: 13px;
-  background: linear-gradient(145deg, #252321, #151413);
+  background: linear-gradient(145deg, #263c48, #14202a);
   box-shadow:
     6px 6px 12px rgb(0 0 0 / 48%),
     -3px -3px 9px rgb(255 255 255 / 6%),

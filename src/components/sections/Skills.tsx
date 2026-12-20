@@ -31,7 +31,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 bg-accent-soft py-20 sm:py-28">
+    <section id="skills" className="skills-editorial scroll-mt-20 bg-accent-soft py-20 sm:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <ScrollReveal direction="left">

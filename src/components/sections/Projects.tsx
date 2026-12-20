@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 bg-navy py-16 text-white sm:py-24 lg:py-28"
+      className="projects-editorial scroll-mt-20 bg-navy py-16 text-white sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal className="flex items-center gap-4 text-[10px] font-extrabold uppercase tracking-[0.19em] text-accent-light sm:text-xs">

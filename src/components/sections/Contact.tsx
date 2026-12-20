@@ -18,7 +18,7 @@ const socialLinks = [
 
 export default function Contact() {
   return (
-    <footer id="contact" className="scroll-mt-20 bg-navy text-white">
+    <footer id="contact" className="contact-editorial scroll-mt-20 bg-navy text-white">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-20">
           <ScrollReveal className="max-w-2xl" direction="left">

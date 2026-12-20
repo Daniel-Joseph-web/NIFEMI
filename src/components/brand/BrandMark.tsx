@@ -4,7 +4,7 @@ export default function BrandMark() {
       <svg viewBox="0 0 40 40" fill="none" className="h-[26px] w-[26px]">
         <path
           d="M10.5 28V12L29.5 28V12"
-          stroke="#0d0b0a"
+          stroke="#14202a"
           strokeWidth="5.2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -12,21 +12,21 @@ export default function BrandMark() {
         />
         <path
           d="M10.5 28V12L29.5 28V12"
-          stroke="#c8674b"
+          stroke="#4f6f86"
           strokeWidth="4.1"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M10.5 27V12L29.5 27V12"
-          stroke="#ffb69a"
-          strokeOpacity="0.75"
+          stroke="#a9c3d4"
+          strokeOpacity="0.85"
           strokeWidth="1"
           strokeLinecap="round"
           strokeLinejoin="round"
           transform="translate(-0.45 -0.55)"
         />
-        <circle cx="29.5" cy="12" r="2" fill="#ffd1bd" />
+        <circle cx="29.5" cy="12" r="2" fill="#e7eef2" />
       </svg>
     </span>
   );

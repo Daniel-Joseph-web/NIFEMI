@@ -17,7 +17,7 @@ const process = [
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 bg-paper py-20 sm:py-28">
+    <section id="about" className="about-editorial scroll-mt-20 bg-paper py-20 sm:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
           <div>
