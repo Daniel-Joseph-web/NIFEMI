@@ -2,40 +2,39 @@
 
 @theme inline {
   --font-sans: var(--font-jakarta);
-  --color-ink: #102337;
-  --color-muted: #61758a;
-  --color-paper: #f4f7fa;
-  --color-line: #dce5ed;
-  --color-navy: #071a2b;
-  --color-accent: #63d7ed;
-  --color-accent-strong: #087d98;
+  --color-ink: #1c1a18;
+  --color-muted: #746d68;
+  --color-paper: #f7f3ef;
+  --color-line: #e7ddd6;
+  --color-navy: #191817;
+  --color-accent: #ed8564;
+  --color-accent-strong: #a84932;
 }
 
 :root {
   color-scheme: light;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5rem;
   scroll-behavior: smooth;
 }
 
 body {
-  background: #f4f7fa;
-  color: #102337;
+  background: #f7f3ef;
+  color: #1c1a18;
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background: #b8f1fb;
-  color: #071a2b;
+  background: #f4c0ae;
+  color: #191817;
 }
 
 .hero-grid {
-  background-color: #071a2b;
-  background-image:
-    radial-gradient(ellipse at 74% 44%, rgb(24 120 153 / 22%), transparent 36%),
-    linear-gradient(rgb(133 190 211 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(133 190 211 / 5%) 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px;
-  background-position: center, center, center;
+  background-color: #191817;
+  background-image: radial-gradient(
+    ellipse 40% 56% at 72% 46%,
+    rgb(237 133 100 / 12%),
+    transparent 72%
+  );
 }
 
 .skip-link {
@@ -47,9 +46,9 @@ body {
   border-radius: 9999px;
   background: #ffffff;
   padding: 0.75rem 1rem;
-  color: #071a2b;
+  color: #191817;
   font-weight: 700;
-  box-shadow: 0 8px 30px rgb(7 26 43 / 18%);
+  box-shadow: 0 8px 30px rgb(25 24 23 / 18%);
 }
 
 .skip-link:focus {

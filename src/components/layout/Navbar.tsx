@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
   { label: "About", href: "#about" },
   { label: "Work", href: "#projects" },
-  { label: "Toolkit", href: "#skills" },
+  { label: "Focus", href: "#skills" },
 ];
 
 export default function Navbar() {
@@ -26,32 +25,22 @@ export default function Navbar() {
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#191817] text-white">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12"
+        className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12"
       >
         <Link
           href="#home"
           onClick={closeMenu}
           aria-label="Nifemi Osadare, home"
-          className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
+          className="group inline-flex items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <Image
-            src="/images/logo-mark.png"
-            alt=""
-            width={256}
-            height={230}
-            priority
-            className="h-9 w-auto object-contain"
-          />
-          <span className="min-w-0">
-            <span className="block text-sm font-extrabold tracking-[-0.03em] text-ink sm:text-base">
-              Nifemi Osadare
-            </span>
-            <span className="mt-0.5 hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-muted sm:block">
-              Engineering portfolio
-            </span>
+          <span className="text-lg font-extrabold uppercase leading-none tracking-[-0.055em] sm:text-xl">
+            Nifemi<span className="text-accent">.</span>
+          </span>
+          <span className="hidden border-l border-white/20 pl-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/50 sm:inline-block">
+            Osadare
           </span>
         </Link>
 
@@ -60,16 +49,16 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-muted transition-colors hover:text-ink focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
+              className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/65 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            Let&apos;s talk <ArrowUpRight size={16} aria-hidden="true" />
+            Let&apos;s talk <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
 
@@ -79,16 +68,16 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong md:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
         >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
       </nav>
 
       <div
         id="mobile-navigation"
         aria-hidden={!open}
-        className={`${open ? "block" : "hidden"} border-t border-line bg-white px-5 pb-5 md:hidden`}
+        className={`${open ? "block" : "hidden"} border-t border-white/10 bg-[#191817] px-5 pb-5 md:hidden`}
       >
         <div className="mx-auto grid max-w-[1280px] gap-1 pt-3">
           {links.map((link) => (
@@ -97,7 +86,7 @@ export default function Navbar() {
               href={link.href}
               onClick={closeMenu}
               tabIndex={open ? 0 : -1}
-              className="rounded-xl px-4 py-3 text-base font-semibold text-ink transition-colors hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-strong"
+              className="rounded-lg px-3 py-3 text-sm font-bold uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
               {link.label}
             </Link>
@@ -106,9 +95,9 @@ export default function Navbar() {
             href="#contact"
             onClick={closeMenu}
             tabIndex={open ? 0 : -1}
-            className="mt-2 inline-flex items-center justify-between rounded-xl bg-ink px-4 py-3 text-base font-bold text-white"
+            className="mt-2 inline-flex items-center justify-between rounded-lg bg-accent px-3 py-3 text-sm font-bold uppercase tracking-[0.1em] text-ink"
           >
-            Let&apos;s talk <ArrowUpRight size={18} aria-hidden="true" />
+            Let&apos;s talk <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
