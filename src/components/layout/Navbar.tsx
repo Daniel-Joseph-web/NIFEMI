@@ -26,7 +26,7 @@ export default function Navbar() {
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#191817] text-white">
+    <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper text-ink">
       <nav
         aria-label="Main navigation"
         className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12"
@@ -35,13 +35,13 @@ export default function Navbar() {
           href="#home"
           onClick={closeMenu}
           aria-label="Nifemi Osadare, home"
-          className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
         >
           <BrandMark />
           <span className="text-lg font-extrabold uppercase leading-none tracking-[-0.055em] sm:text-xl">
             Nifemi<span className="text-accent">.</span>
           </span>
-          <span className="hidden border-l border-white/20 pl-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/50 sm:inline-block">
+          <span className="hidden border-l border-ink/15 pl-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:inline-block">
             Osadare
           </span>
         </Link>
@@ -51,14 +51,14 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/65 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/65 transition-colors hover:text-ink focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
           >
             Let&apos;s talk <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
@@ -70,7 +70,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="neumorphic-menu-button inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          className="neumorphic-menu-button inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong md:hidden"
         >
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
@@ -79,7 +79,7 @@ export default function Navbar() {
       <div
         id="mobile-navigation"
         aria-hidden={!open}
-        className={`${open ? "block" : "hidden"} border-t border-white/10 bg-[#191817] px-5 pb-5 md:hidden`}
+        className={`${open ? "block" : "hidden"} border-t border-ink/10 bg-paper px-5 pb-5 md:hidden`}
       >
         <div className="mx-auto grid max-w-[1280px] gap-1 pt-3">
           {links.map((link) => (
@@ -88,7 +88,7 @@ export default function Navbar() {
               href={link.href}
               onClick={closeMenu}
               tabIndex={open ? 0 : -1}
-              className="rounded-lg px-3 py-3 text-sm font-bold uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="rounded-lg px-3 py-3 text-sm font-bold uppercase tracking-[0.1em] text-ink/75 transition-colors hover:bg-ink/[0.05] hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-strong"
             >
               {link.label}
             </Link>
@@ -97,7 +97,7 @@ export default function Navbar() {
             href="#contact"
             onClick={closeMenu}
             tabIndex={open ? 0 : -1}
-            className="mt-2 inline-flex items-center justify-between rounded-lg bg-accent px-3 py-3 text-sm font-bold uppercase tracking-[0.1em] text-ink"
+            className="mt-2 inline-flex items-center justify-between rounded-lg bg-accent px-3 py-3 text-sm font-bold uppercase tracking-[0.1em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong"
           >
             Let&apos;s talk <ArrowUpRight size={16} aria-hidden="true" />
           </Link>

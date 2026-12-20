@@ -37,6 +37,37 @@ body {
   );
 }
 
+.hero-gradient-text {
+  background-image: linear-gradient(100deg, #a84932 0%, #ed8564 56%, #c86549 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-watermark {
+  background-image: linear-gradient(
+    90deg,
+    rgb(28 26 24 / 4%),
+    rgb(168 73 50 / 15%) 52%,
+    rgb(28 26 24 / 4%)
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-glow {
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    rgb(237 133 100 / 30%) 0%,
+    rgb(237 133 100 / 14%) 44%,
+    rgb(237 133 100 / 0%) 74%
+  );
+  filter: blur(9px);
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
@@ -85,18 +116,18 @@ body {
 }
 
 .neumorphic-menu-button {
-  border: 1px solid rgb(255 255 255 / 8%);
-  background: linear-gradient(145deg, #252321, #151413);
+  border: 1px solid rgb(28 26 24 / 7%);
+  background: linear-gradient(145deg, #fffaf7, #eee7e1);
   box-shadow:
-    4px 4px 8px rgb(0 0 0 / 42%),
-    -2px -2px 7px rgb(255 255 255 / 5%),
-    inset 1px 1px 2px rgb(255 255 255 / 7%);
+    4px 4px 8px rgb(165 146 134 / 24%),
+    -3px -3px 7px rgb(255 255 255 / 95%),
+    inset 1px 1px 2px rgb(255 255 255 / 90%);
 }
 
 .neumorphic-menu-button:active {
   box-shadow:
-    inset 3px 3px 6px rgb(0 0 0 / 48%),
-    inset -2px -2px 5px rgb(255 255 255 / 4%);
+    inset 3px 3px 6px rgb(165 146 134 / 24%),
+    inset -2px -2px 5px rgb(255 255 255 / 90%);
 }
 
 .neumorphic-light-well {

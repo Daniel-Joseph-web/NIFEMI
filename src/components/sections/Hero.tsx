@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  AnimatedHeroGlow,
+  AnimatedHeroTitle,
+  AnimatedHeroWatermark,
+} from "@/components/motion/HeroMotion";
 
 export default function Hero() {
   return (
@@ -15,12 +20,7 @@ export default function Hero() {
         </div>
 
         <div className="relative grid items-center gap-1 py-8 sm:gap-4 sm:py-10 lg:min-h-[min(780px,calc(100svh-124px))] lg:grid-cols-[0.88fr_1.12fr] lg:gap-0 lg:py-4">
-          <p
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[1%] z-0 hidden -translate-x-1/2 whitespace-nowrap font-serif text-[clamp(8rem,15vw,13rem)] font-normal leading-[0.85] tracking-[-0.09em] text-ink/[0.09] lg:block"
-          >
-            PORTFOLIO
-          </p>
+          <AnimatedHeroWatermark />
 
           <div className="relative z-10 order-1 max-w-[550px] py-5 sm:py-8 lg:order-none lg:py-24 lg:pr-3">
             <p className="inline-flex items-center gap-2.5 text-[10px] font-extrabold uppercase tracking-[0.19em] text-accent-strong sm:text-xs">
@@ -28,9 +28,7 @@ export default function Hero() {
               Embedded systems &amp; AI
             </p>
 
-            <h1 className="mt-5 max-w-[560px] text-balance font-serif text-[clamp(3.3rem,6.1vw,5.8rem)] font-normal leading-[0.98] tracking-[-0.065em] text-ink sm:mt-6">
-              Software meets the real world.
-            </h1>
+            <AnimatedHeroTitle />
 
             <p className="mt-5 max-w-[470px] text-sm leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8">
               I&apos;m Nifemi, a Computer Engineering student exploring embedded
@@ -63,10 +61,9 @@ export default function Hero() {
           </div>
 
           <div className="relative z-10 order-2 mx-auto w-full max-w-[600px] lg:order-none lg:ml-auto lg:mr-0 lg:self-end">
-            <div
-              aria-hidden="true"
-              className="absolute left-1/2 top-[13%] aspect-square w-[75%] -translate-x-1/2 rounded-full bg-[#ed8564]/[0.16]"
-            />
+            <div className="absolute left-1/2 top-[13%] aspect-square w-[75%] -translate-x-1/2">
+              <AnimatedHeroGlow />
+            </div>
             <div
               aria-hidden="true"
               className="absolute left-[8%] top-[25%] h-3 w-3 rounded-full border border-accent-strong/45"
