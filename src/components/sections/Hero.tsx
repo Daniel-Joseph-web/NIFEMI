@@ -1,227 +1,103 @@
-"use client";
-
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import { ArrowRight } from "lucide-react";
-
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-
-const ease = [0.22, 1, 0.36, 1] as const;
-
-
-const container: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.14,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 25 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease },
-  },
-};
-
-
-const lineReveal: Variants = {
-  hidden: { opacity: 0, y: 35 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease },
-  },
-};
-
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const initial = reduce ? false : "hidden";
-
-
   return (
     <section
       id="home"
-      className={`${jakarta.className} relative isolate min-h-[100svh] w-full overflow-hidden bg-[#020817] text-white`}
+      className="hero-grid relative isolate scroll-mt-20 overflow-hidden text-white"
     >
-      {/* ==========================================
-          1. BACKGROUND IMAGE (bottom layer)
-          /images/background.png already contains the
-          NIFEMI watermark and the circuit lines
-      ========================================== */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 bg-no-repeat"
-        style={{
-          backgroundImage: "url('/images/background.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 35%",
-        }}
+        className="pointer-events-none absolute -right-40 top-16 h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[110px]"
       />
 
+      <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1280px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-5 lg:px-12 lg:py-16">
+        <div className="relative z-10 max-w-[650px]">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-200 sm:text-xs">
+            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(99,215,237,0.12)]" />
+            Computer Engineering · OAU
+          </div>
 
-      {/* ==========================================
-          2. BLUE GLOW BEHIND THE PORTRAIT
-      ========================================== */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2]"
-        style={{
-          background: `
-            radial-gradient(
-              ellipse 24% 44% at 63% 52%,
-              rgba(0, 115, 255, 0.35) 0%,
-              rgba(0, 85, 220, 0.20) 42%,
-              transparent 78%
-            ),
-            radial-gradient(
-              ellipse 35% 55% at 68% 59%,
-              rgba(0, 155, 255, 0.20) 0%,
-              transparent 76%
-            ),
-            radial-gradient(
-              ellipse 18% 40% at 52% 55%,
-              rgba(0, 200, 255, 0.13),
-              transparent 75%
-            )
-          `,
-          filter: "blur(20px)",
-        }}
-      />
-
-
-      {/* CINEMATIC BLUE LIGHTING (also behind the portrait) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2]"
-        style={{
-          background:
-            "radial-gradient(ellipse at 75% 52%, rgba(0, 90, 255, 0.15), transparent 48%)",
-        }}
-      />
-
-
-      {/* ==========================================
-          3. HERO IMAGE OVERLAY (on top of background)
-          /images/hero.png (transparent cut-out)
-      ========================================== */}
-      <div
-        aria-hidden="true"
-        className="hero-artwork absolute inset-0 z-[3] bg-no-repeat"
-        style={{
-          backgroundImage: "url('/images/hero.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 35%",
-          transform: "translateY(0.5in)", // Moved 1 inch up from 1.5in
-        }}
-      />
-
-
-      {/* ==========================================
-          4. LEFT DARK GRADIENT (keeps text readable)
-      ========================================== */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[4]"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(2,8,23,0.55) 0%, rgba(2,8,23,0.45) 24%, rgba(2,8,23,0.2) 43%, rgba(2,8,23,0.05) 60%, transparent 76%)",
-        }}
-      />
-
-
-      {/* TOP FADE */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-32 bg-gradient-to-b from-[#020817]/30 to-transparent" />
-
-
-      {/* BOTTOM FADE */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-44 bg-gradient-to-t from-[#020817]/95 to-transparent" />
-
-
-      {/* ==========================================
-          5. HERO TEXT
-      ========================================== */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] items-center px-6 pb-36 pt-32 sm:px-10 lg:px-[4.7%] lg:pb-40 lg:pt-28">
-        <motion.div
-          variants={container}
-          initial={initial}
-          animate="show"
-          className="w-full max-w-[680px]"
-        >
-          {/* INTRO LABEL */}
-          <motion.div
-            variants={fadeUp}
-            className="mb-6 flex items-center gap-4 sm:mb-7"
-          >
-            <span className="text-sm font-semibold uppercase tracking-[0.45em] text-white sm:text-base">
-              Aspiring
-            </span>
-            <span className="h-px w-28 bg-cyan-400" />
-          </motion.div>
-
-
-          {/* MAIN HEADING */}
-          <h1 className="font-extrabold leading-[1.08] tracking-[-0.045em]">
-            <span className="block overflow-hidden pb-1 text-[clamp(2.25rem,4vw,4.1rem)]">
-              <motion.span
-                variants={lineReveal}
-                className="inline-block"
-              >
-                Embedded Systems &amp;
-              </motion.span>
-            </span>
-
-
-            <span className="block overflow-hidden pb-2 text-[clamp(2.7rem,5vw,5rem)]">
-              <motion.span
-                variants={lineReveal}
-                className="inline-block"
-              >
-                <span className="text-cyan-400">AI</span> Engineer
-              </motion.span>
-            </span>
+          <h1 className="mt-8 max-w-[720px] text-balance text-[clamp(3.25rem,7.1vw,6.25rem)] font-semibold leading-[0.99] tracking-[-0.07em]">
+            Where software meets{" "}
+            <span className="text-accent">hardware.</span>
           </h1>
 
+          <p className="mt-7 max-w-[540px] text-lg leading-8 text-slate-300 sm:text-xl sm:leading-9">
+            I&apos;m Nifemi, an aspiring Embedded Systems &amp; AI Engineer exploring
+            intelligent systems, robotics, and connected devices.
+          </p>
 
-          {/* DESCRIPTION */}
-          <motion.p
-            variants={fadeUp}
-            className="mt-5 max-w-[490px] text-base leading-relaxed text-slate-100 sm:text-xl lg:text-[26px]"
-          >
-            Building intelligent systems
-            <br />
-            where software meets hardware.
-          </motion.p>
-
-
-          {/* CALL TO ACTION */}
-          <motion.div variants={fadeUp} className="mt-8 sm:mt-9">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="#projects"
-              className="group inline-flex items-center gap-4 rounded-full bg-cyan-400 px-9 py-[18px] text-base font-bold text-[#001326] shadow-[0_0_35px_rgba(0,217,245,0.3)] transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-300 hover:shadow-[0_0_45px_rgba(0,217,245,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+              className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-extrabold text-[#062033] transition-transform hover:-translate-y-0.5 hover:bg-[#8ce8f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
-              Explore My Work
+              Explore my work
               <ArrowRight
-                size={21}
-                className="transition-transform duration-300 group-hover:translate-x-1"
+                size={17}
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-1"
               />
             </Link>
-          </motion.div>
-        </motion.div>
+            <Link
+              href="#about"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-white/50 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              A little about me <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400 sm:text-[11px]">
+            <span>Embedded systems</span>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
+            <span>Artificial intelligence</span>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
+            <span>IoT &amp; robotics</span>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[720px] lg:-mr-4">
+          <div
+            aria-hidden="true"
+            className="absolute inset-[12%] rounded-full bg-blue-500/20 blur-[75px]"
+          />
+          <div className="relative aspect-[1.42] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] shadow-[0_35px_100px_rgba(0,0,0,0.25)] sm:rounded-[2.5rem]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_48%,rgba(10,145,190,0.15),transparent_62%)]"
+            />
+            <Image
+              src="/images/hero.png"
+              alt="Nifemi surrounded by robotics and embedded electronics"
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 52vw"
+              className="object-contain p-2 sm:p-4"
+            />
+            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#071a2b]/75 px-4 py-3 backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:px-5 sm:py-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
+                  Curiosity in progress
+                </p>
+                <p className="mt-1 text-xs font-medium text-white/80 sm:text-sm">
+                  Learning by exploring how systems work
+                </p>
+              </div>
+              <ArrowDown size={18} aria-hidden="true" className="shrink-0 text-white/60" />
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-4 -left-4 hidden h-16 w-16 rounded-2xl border border-accent/30 sm:block"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -right-4 -top-4 hidden h-16 w-16 rounded-2xl border border-white/10 sm:block"
+          />
+        </div>
       </div>
     </section>
   );

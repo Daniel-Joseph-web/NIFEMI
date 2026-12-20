@@ -1,44 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta);
+  --color-ink: #102337;
+  --color-muted: #61758a;
+  --color-paper: #f4f7fa;
+  --color-line: #dce5ed;
+  --color-navy: #071a2b;
+  --color-accent: #63d7ed;
+  --color-accent-strong: #087d98;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fa;
+  color: #102337;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* HERO ARTWORK POSITIONING */
-
-.hero-artwork {
-  background-position: center 35%;
+::selection {
+  background: #b8f1fb;
+  color: #071a2b;
 }
 
-@media (max-width: 1024px) {
-  .hero-artwork {
-    background-position: 55% 40%;
+.hero-grid {
+  background-color: #071a2b;
+  background-image:
+    radial-gradient(ellipse at 74% 44%, rgb(24 120 153 / 22%), transparent 36%),
+    linear-gradient(rgb(133 190 211 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(133 190 211 / 5%) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  background-position: center, center, center;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 9999px;
+  background: #ffffff;
+  padding: 0.75rem 1rem;
+  color: #071a2b;
+  font-weight: 700;
+  box-shadow: 0 8px 30px rgb(7 26 43 / 18%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
 
-@media (max-width: 640px) {
-  .hero-artwork {
-    background-position: 58% center;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
