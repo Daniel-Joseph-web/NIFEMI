@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -8,32 +8,27 @@ export default function Hero() {
       id="home"
       className="hero-grid relative isolate scroll-mt-20 overflow-hidden text-white"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-16 h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[110px]"
-      />
-
-      <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1280px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-5 lg:px-12 lg:py-16">
-        <div className="relative z-10 max-w-[650px]">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-200 sm:text-xs">
-            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(99,215,237,0.12)]" />
-            Computer Engineering · OAU
-          </div>
-
-          <h1 className="mt-8 max-w-[720px] text-balance text-[clamp(3.25rem,7.1vw,6.25rem)] font-semibold leading-[0.99] tracking-[-0.07em]">
-            Where software meets{" "}
-            <span className="text-accent">hardware.</span>
-          </h1>
-
-          <p className="mt-7 max-w-[540px] text-lg leading-8 text-slate-300 sm:text-xl sm:leading-9">
-            I&apos;m Nifemi, an aspiring Embedded Systems &amp; AI Engineer exploring
-            intelligent systems, robotics, and connected devices.
+      <div className="relative mx-auto grid min-h-[calc(100svh-72px)] max-w-[1280px] items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-4 lg:px-12 lg:py-8">
+        <div className="relative z-20 max-w-[600px]">
+          <p className="inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/65 sm:text-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Aspiring Embedded Systems &amp; AI Engineer
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <h1 className="mt-7 max-w-[630px] text-balance text-[clamp(3rem,6.4vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.07em]">
+            Software meets{" "}
+            <span className="text-accent">the real world.</span>
+          </h1>
+
+          <p className="mt-6 max-w-[490px] text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+            I&apos;m Nifemi, a Computer Engineering student exploring embedded
+            systems, intelligent machines, and connected devices.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="#projects"
-              className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-extrabold text-[#062033] transition-transform hover:-translate-y-0.5 hover:bg-[#8ce8f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 hover:bg-[#f7a487] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               Explore my work
               <ArrowRight
@@ -43,62 +38,53 @@ export default function Hero() {
               />
             </Link>
             <Link
-              href="#about"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-white/50 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              href="#contact"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
-              A little about me <ArrowUpRight size={16} aria-hidden="true" />
+              Get in touch <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400 sm:text-[11px]">
-            <span>Embedded systems</span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
-            <span>Artificial intelligence</span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
-            <span>IoT &amp; robotics</span>
-          </div>
+          <p className="mt-10 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/40">
+            Computer Engineering · Obafemi Awolowo University
+          </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[720px] lg:-mr-4">
+        <div className="relative mx-auto w-full max-w-[570px] lg:ml-auto lg:mr-0">
           <div
             aria-hidden="true"
-            className="absolute inset-[12%] rounded-full bg-blue-500/20 blur-[75px]"
+            className="absolute left-1/2 top-[12%] aspect-square w-[78%] -translate-x-1/2 rounded-full bg-[#c96c50] sm:top-[10%]"
           />
-          <div className="relative aspect-[1.42] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] shadow-[0_35px_100px_rgba(0,0,0,0.25)] sm:rounded-[2.5rem]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_48%,rgba(10,145,190,0.15),transparent_62%)]"
-            />
+          <div
+            aria-hidden="true"
+            className="absolute left-[7%] top-[20%] h-5 w-5 rounded-full border border-accent/50"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute right-[8%] top-[28%] h-2 w-2 rounded-full bg-accent"
+          />
+          <div className="relative aspect-[0.82] w-full">
             <Image
-              src="/images/hero.png"
-              alt="Nifemi surrounded by robotics and embedded electronics"
+              src="/images/about.png"
+              alt="Portrait of Nifemi Osadare"
               fill
               priority
-              sizes="(max-width: 1023px) 100vw, 52vw"
-              className="object-contain p-2 sm:p-4"
+              sizes="(max-width: 1023px) 85vw, 44vw"
+              className="object-contain object-bottom"
             />
-            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#071a2b]/75 px-4 py-3 backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:px-5 sm:py-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
-                  Curiosity in progress
-                </p>
-                <p className="mt-1 text-xs font-medium text-white/80 sm:text-sm">
-                  Learning by exploring how systems work
-                </p>
-              </div>
-              <ArrowDown size={18} aria-hidden="true" className="shrink-0 text-white/60" />
+            <div className="absolute bottom-[4%] right-0 rounded-full border border-white/15 bg-[#191817]/85 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/75 backdrop-blur-sm sm:right-[4%]">
+              OAU · Computer Engineering
             </div>
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-4 -left-4 hidden h-16 w-16 rounded-2xl border border-accent/30 sm:block"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -right-4 -top-4 hidden h-16 w-16 rounded-2xl border border-white/10 sm:block"
-          />
         </div>
       </div>
+
+      <p
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-0.12em] left-1/2 z-0 hidden -translate-x-1/2 whitespace-nowrap text-[clamp(5rem,13vw,10rem)] font-extrabold leading-none tracking-[-0.09em] text-white/[0.055] lg:block"
+      >
+        NIFEMI OSADARE
+      </p>
     </section>
   );
 }
