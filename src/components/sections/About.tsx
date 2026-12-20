@@ -21,9 +21,9 @@ export default function About() {
           <div>
             <p className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-accent-strong sm:text-xs">
               <span className="h-px w-8 bg-accent-strong" />
-              01 / About
+              02 / About
             </p>
-            <h2 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-ink sm:text-5xl">
+            <h2 className="mt-5 text-balance font-serif text-4xl font-normal leading-[1.08] tracking-[-0.055em] text-ink sm:text-5xl">
               Curious about how things work.
             </h2>
           </div>

@@ -6,8 +6,8 @@ import BrandMark from "@/components/brand/BrandMark";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
-  { label: "About", href: "#about" },
   { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Focus", href: "#skills" },
 ];
 

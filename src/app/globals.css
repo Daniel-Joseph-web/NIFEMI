@@ -28,11 +28,11 @@ body {
   color: #191817;
 }
 
-.hero-grid {
-  background-color: #191817;
+.hero-editorial {
+  background-color: #f7f3ef;
   background-image: radial-gradient(
-    ellipse 40% 56% at 72% 46%,
-    rgb(237 133 100 / 12%),
+    ellipse 38% 52% at 73% 48%,
+    rgb(237 133 100 / 8%),
     transparent 72%
   );
 }
@@ -107,21 +107,32 @@ body {
     inset 1px 1px 2px rgb(255 255 255 / 85%);
 }
 
-.neumorphic-social-glyph {
-  display: inline-grid;
-  width: 27px;
-  height: 27px;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 7%);
-  border-radius: 9px;
-  background: linear-gradient(145deg, #242220, #151413);
-  box-shadow:
-    3px 3px 6px rgb(0 0 0 / 40%),
-    -2px -2px 5px rgb(255 255 255 / 5%),
-    inset 1px 1px 2px rgb(255 255 255 / 6%);
-  color: #ed8564;
-  font-size: 10px;
-  font-weight: 800;
+.social-logo {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease;
+}
+
+.social-logo svg {
+  display: block;
+}
+
+.social-logo--github {
+  color: #f7f3ef;
+}
+
+.social-logo--linkedin,
+.social-logo--gmail {
+  width: 25px;
+  height: 25px;
+}
+
+a:hover .social-logo {
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

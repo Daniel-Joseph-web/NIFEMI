@@ -30,7 +30,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 bg-paper py-20 sm:py-28">
+    <section id="skills" className="scroll-mt-20 bg-[#f1ebe5] py-20 sm:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -38,7 +38,7 @@ export default function Skills() {
               <span className="h-px w-8 bg-accent-strong" />
               03 / Areas of focus
             </p>
-            <h2 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.055em] text-ink sm:text-5xl">
+            <h2 className="mt-5 text-balance font-serif text-4xl font-normal tracking-[-0.055em] text-ink sm:text-5xl">
               What I&apos;m learning.
             </h2>
           </div>
