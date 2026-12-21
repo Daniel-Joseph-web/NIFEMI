@@ -31,7 +31,8 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { signOut as firebaseSignOut } from "@firebase/auth";
+import { getFirebaseAuth } from "@/lib/firebase/client";
 import {
   Field,
   LinkListEditor,
@@ -281,10 +282,17 @@ export default function AdminDashboard({
   }
 
   async function signOut() {
-    const supabase = createSupabaseBrowserClient();
-    await supabase.auth.signOut();
-    router.replace("/login");
-    router.refresh();
+    setStatus("");
+    try {
+      const response = await fetch("/api/auth/session", { method: "DELETE" });
+      if (!response.ok) throw new Error("The secure session could not be ended. Try again.");
+      await firebaseSignOut(getFirebaseAuth());
+      router.replace("/login");
+      router.refresh();
+    } catch (error) {
+      setStatusError(true);
+      setStatus(error instanceof Error ? error.message : "Could not sign out. Try again.");
+    }
   }
 
   function choosePanel(panel: PanelId) {

@@ -155,13 +155,25 @@ export function MediaField({
       const detectedKind = getUploadKind(file);
       if (!detectedKind) throw new Error("Upload a JPG, PNG, WebP, AVIF, or GIF up to 8 MB, or a résumé PDF up to 20 MB.");
       if (detectedKind !== kind) throw new Error(kind === "image" ? "Choose an image file for this field." : "Choose a PDF résumé for this field.");
-      const extension = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif", "application/pdf": "pdf" } as Record<string, string>)[file.type];
-      const path = `${kind === "resume" ? "resume" : "images"}/${crypto.randomUUID()}.${extension}`;
+      const signResponse = await fetch("/api/admin/media/sign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: detectedKind, contentType: file.type, size: file.size }),
+      });
+      const signed = await signResponse.json().catch(() => ({})) as { path?: string; token?: string; publicUrl?: string; error?: string };
+      if (!signResponse.ok || !signed.path || !signed.token || !signed.publicUrl) {
+        throw new Error(signed.error || "Could not prepare this upload.");
+      }
+
       const supabase = createSupabaseBrowserClient();
-      const { error: uploadError } = await supabase.storage.from(PORTFOLIO_MEDIA_BUCKET).upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
+      const { error: uploadError } = await supabase.storage.from(PORTFOLIO_MEDIA_BUCKET).uploadToSignedUrl(
+        signed.path,
+        signed.token,
+        file,
+        { contentType: file.type, cacheControl: "31536000", upsert: false },
+      );
       if (uploadError) throw uploadError;
-      const { data } = supabase.storage.from(PORTFOLIO_MEDIA_BUCKET).getPublicUrl(path);
-      onChange(data.publicUrl);
+      onChange(signed.publicUrl);
       setMessage("Uploaded. Save the draft to keep this URL in the content.");
     } catch (uploadError) {
       setError(true);

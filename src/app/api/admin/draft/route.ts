@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { validatePortfolioContent } from "@/lib/portfolio-content";
 import { getPortfolioAdminSession } from "@/lib/admin-auth";
+import { isSameOriginRequest } from "@/lib/request-security";
 
 export async function PUT(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+
   const session = await getPortfolioAdminSession();
   if (!session) return NextResponse.json({ error: "Not authorized." }, { status: 401 });
 
@@ -14,7 +17,6 @@ export async function PUT(request: Request) {
       id: "main",
       content,
       updated_at: new Date().toISOString(),
-      updated_by: session.user.id,
     });
     if (error) throw error;
     return NextResponse.json({ ok: true, savedAt: new Date().toISOString() });

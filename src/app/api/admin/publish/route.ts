@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getPortfolioAdminSession } from "@/lib/admin-auth";
+import { isSameOriginRequest } from "@/lib/request-security";
 import { validatePortfolioContent } from "@/lib/portfolio-content";
 
-export async function POST() {
+export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+
   const session = await getPortfolioAdminSession();
   if (!session) return NextResponse.json({ error: "Not authorized." }, { status: 401 });
 
@@ -22,7 +25,6 @@ export async function POST() {
       id: "main",
       content,
       published_at: publishedAt,
-      published_by: session.user.id,
     });
     if (error) throw error;
     revalidatePath("/");

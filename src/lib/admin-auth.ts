@@ -1,13 +1,22 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { isPortfolioAdminRole } from "@/lib/supabase/config";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { FIREBASE_SESSION_COOKIE, isPortfolioOwner } from "@/lib/firebase/config";
+import { getFirebaseAdminAuth } from "@/lib/firebase/admin";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function getPortfolioAdminSession() {
   try {
-    const supabase = await createSupabaseServerClient();
-    const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user || !isPortfolioAdminRole(data.user.app_metadata)) return null;
-    return { supabase, user: data.user };
+    const cookieStore = await cookies();
+    const sessionCookie = cookieStore.get(FIREBASE_SESSION_COOKIE)?.value;
+    if (!sessionCookie) return null;
+
+    const user = await getFirebaseAdminAuth().verifySessionCookie(sessionCookie, true);
+    if (!isPortfolioOwner(user)) return null;
+
+    return {
+      supabase: createSupabaseAdminClient(),
+      user: { id: user.uid, email: user.email ?? null },
+    };
   } catch {
     return null;
   }
