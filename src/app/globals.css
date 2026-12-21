@@ -31,35 +31,87 @@ body {
   color: #1c1a18;
 }
 
+.site-theme {
+  --color-ink: #1c1a18;
+  --color-muted: #746d68;
+  --color-paper: #f7f3ef;
+  --color-line: #e7ddd6;
+  --color-navy: #14202a;
+  --color-accent: #4f6f86;
+  --color-accent-strong: #3d5a70;
+  --color-accent-light: #a9c3d4;
+  --color-accent-soft: #e7eef2;
+  --color-accent-hover: #54768d;
+  --theme-radius: 1.5rem;
+  --theme-display-font: Georgia, "Times New Roman", serif;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+.site-theme[data-theme="canopy"] {
+  --color-ink: #252b25;
+  --color-muted: #68736a;
+  --color-paper: #f4f3ea;
+  --color-line: #dcded4;
+  --color-navy: #19251e;
+  --color-accent: #536f5d;
+  --color-accent-strong: #3c5945;
+  --color-accent-light: #b4c9b4;
+  --color-accent-soft: #e8eee6;
+  --color-accent-hover: #46634f;
+  --theme-radius: 2rem;
+}
+
+.site-theme[data-theme="atelier"] {
+  --color-ink: #202421;
+  --color-muted: #676c68;
+  --color-paper: #f7f7f5;
+  --color-line: #dfdfdc;
+  --color-navy: #1c2221;
+  --color-accent: #39413f;
+  --color-accent-strong: #252b2a;
+  --color-accent-light: #b6c0bc;
+  --color-accent-soft: #e8e9e7;
+  --color-accent-hover: #2d3533;
+  --theme-radius: 0.65rem;
+  --theme-display-font: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.site-theme .font-serif,
+.site-theme h1,
+.site-theme h2 {
+  font-family: var(--theme-display-font);
+}
+
 .hero-editorial {
-  background-color: #f7f3ef;
+  background-color: var(--color-paper);
   background-image:
     radial-gradient(
       ellipse 38% 52% at 73% 48%,
-      rgb(79 111 134 / 9%),
+      color-mix(in srgb, var(--color-accent) 11%, transparent),
       transparent 72%
     ),
-    linear-gradient(180deg, #f7f3ef 0%, #e7eef2 100%);
+    linear-gradient(180deg, var(--color-paper) 0%, var(--color-accent-soft) 100%);
 }
 
 .about-editorial {
-  background-image: linear-gradient(180deg, #e7eef2 0%, #f7f3ef 100%);
+  background-image: linear-gradient(180deg, var(--color-accent-soft) 0%, var(--color-paper) 100%);
 }
 
 .projects-editorial {
-  background-image: linear-gradient(180deg, #f7f3ef 0%, #14202a 5%, #14202a 100%);
+  background-image: linear-gradient(180deg, var(--color-paper) 0%, var(--color-navy) 5%, var(--color-navy) 100%);
 }
 
 .skills-editorial {
-  background-image: linear-gradient(180deg, #14202a 0%, #e7eef2 7%, #e7eef2 100%);
+  background-image: linear-gradient(180deg, var(--color-navy) 0%, var(--color-accent-soft) 7%, var(--color-accent-soft) 100%);
 }
 
 .contact-editorial {
-  background-image: linear-gradient(180deg, #e7eef2 0%, #14202a 7%, #14202a 100%);
+  background-image: linear-gradient(180deg, var(--color-accent-soft) 0%, var(--color-navy) 7%, var(--color-navy) 100%);
 }
 
 .hero-gradient-text {
-  background-image: linear-gradient(100deg, #3d5a70 0%, #5c7e96 56%, #4f6f86 100%);
+  background-image: linear-gradient(100deg, var(--color-accent-strong) 0%, var(--color-accent) 56%, var(--color-accent-hover) 100%);
   background-clip: text;
   color: transparent;
   -webkit-background-clip: text;
@@ -69,9 +121,9 @@ body {
 .hero-watermark {
   background-image: linear-gradient(
     90deg,
-    rgb(28 26 24 / 4%),
-    rgb(79 111 134 / 15%) 52%,
-    rgb(28 26 24 / 4%)
+    color-mix(in srgb, var(--color-ink) 4%, transparent),
+    color-mix(in srgb, var(--color-accent) 18%, transparent) 52%,
+    color-mix(in srgb, var(--color-ink) 4%, transparent)
   );
   background-clip: text;
   color: transparent;
@@ -82,11 +134,35 @@ body {
 .hero-glow {
   background: radial-gradient(
     ellipse at 50% 46%,
-    rgb(79 111 134 / 30%) 0%,
-    rgb(79 111 134 / 14%) 44%,
-    rgb(79 111 134 / 0%) 74%
+    color-mix(in srgb, var(--color-accent) 34%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 17%, transparent) 44%,
+    transparent 74%
   );
   filter: blur(9px);
+}
+
+.site-theme[data-theme="canopy"] :is(.projects-editorial, .about-editorial, .education-editorial, .focus-editorial, .skills-editorial, .process-editorial, .resume-editorial, .contact-editorial) {
+  padding-block: 5.4rem;
+}
+
+.site-theme[data-theme="atelier"] :is(.projects-editorial, .about-editorial, .education-editorial, .focus-editorial, .skills-editorial, .process-editorial, .resume-editorial, .contact-editorial) {
+  padding-block: 4.5rem;
+}
+
+.site-theme[data-theme="canopy"] .project-card,
+.site-theme[data-theme="canopy"] .education-card {
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--color-ink) 7%, transparent);
+}
+
+.site-theme[data-theme="atelier"] .project-card,
+.site-theme[data-theme="atelier"] .education-card,
+.site-theme[data-theme="atelier"] .resume-panel {
+  border-radius: var(--theme-radius);
+  box-shadow: none;
+}
+
+.site-theme[data-theme="atelier"] .hero-watermark {
+  opacity: 0.65;
 }
 
 .skip-link {
@@ -116,12 +192,12 @@ body {
   flex: 0 0 auto;
   border: 1px solid rgb(255 255 255 / 7%);
   border-radius: 13px;
-  background: linear-gradient(145deg, #263c48, #14202a);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-accent) 42%, var(--color-navy)), var(--color-navy));
   box-shadow:
-    6px 6px 12px rgb(0 0 0 / 48%),
+    6px 6px 12px rgb(0 0 0 / 35%),
     -3px -3px 9px rgb(255 255 255 / 6%),
     inset 1px 1px 2px rgb(255 255 255 / 9%),
-    inset -2px -2px 3px rgb(0 0 0 / 42%);
+    inset -2px -2px 3px rgb(0 0 0 / 35%);
 }
 
 .neumorphic-mark::before {
@@ -137,24 +213,24 @@ body {
 }
 
 .neumorphic-menu-button {
-  border: 1px solid rgb(28 26 24 / 7%);
-  background: linear-gradient(145deg, #fffaf7, #eee7e1);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-paper) 90%, #fff), var(--color-line));
   box-shadow:
-    4px 4px 8px rgb(165 146 134 / 24%),
+    4px 4px 8px color-mix(in srgb, var(--color-ink) 12%, transparent),
     -3px -3px 7px rgb(255 255 255 / 95%),
     inset 1px 1px 2px rgb(255 255 255 / 90%);
 }
 
 .neumorphic-menu-button:active {
   box-shadow:
-    inset 3px 3px 6px rgb(165 146 134 / 24%),
+    inset 3px 3px 6px color-mix(in srgb, var(--color-ink) 12%, transparent),
     inset -2px -2px 5px rgb(255 255 255 / 90%);
 }
 
 .neumorphic-light-well {
-  background: linear-gradient(145deg, #fffaf7, #eee7e1);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-paper) 90%, #fff), var(--color-line));
   box-shadow:
-    5px 5px 11px rgb(165 146 134 / 22%),
+    5px 5px 11px color-mix(in srgb, var(--color-ink) 11%, transparent),
     -4px -4px 10px rgb(255 255 255 / 95%),
     inset 1px 1px 2px rgb(255 255 255 / 85%);
 }

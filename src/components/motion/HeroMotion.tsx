@@ -2,19 +2,23 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-const titleWords = ["Software", "meets", "the", "real", "world."];
 const revealEase = [0.22, 1, 0.36, 1] as const;
 
-export function AnimatedHeroTitle() {
+type AnimatedHeroTitleProps = { title: string };
+type AnimatedHeroWatermarkProps = { label: string };
+
+export function AnimatedHeroTitle({ title }: AnimatedHeroTitleProps) {
   const prefersReducedMotion = useReducedMotion();
+  const words = title.trim().split(/\s+/).filter(Boolean);
+  const accentStart = Math.max(0, words.length - Math.min(2, words.length));
 
   return (
     <h1 className="mt-5 max-w-[560px] text-balance font-serif text-[clamp(3.3rem,6.1vw,5.8rem)] font-normal leading-[0.98] tracking-[-0.065em] text-ink sm:mt-6">
-      <span className="sr-only">Software meets the real world.</span>
+      <span className="sr-only">{title}</span>
       <span aria-hidden="true">
-        {titleWords.map((word, index) => (
+        {words.map((word, index) => (
           <motion.span
-            key={word}
+            key={`${word}-${index}`}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{
@@ -22,7 +26,7 @@ export function AnimatedHeroTitle() {
               delay: prefersReducedMotion ? 0 : 0.14 + index * 0.12,
               ease: revealEase,
             }}
-            className={`mr-[0.23em] inline-block last:mr-0 ${index > 2 ? "hero-gradient-text" : ""}`}
+            className={`mr-[0.23em] inline-block last:mr-0 ${index >= accentStart ? "hero-gradient-text" : ""}`}
           >
             {word}
           </motion.span>
@@ -32,7 +36,7 @@ export function AnimatedHeroTitle() {
   );
 }
 
-export function AnimatedHeroWatermark() {
+export function AnimatedHeroWatermark({ label }: AnimatedHeroWatermarkProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -43,7 +47,7 @@ export function AnimatedHeroWatermark() {
       transition={{ duration: 0.9, delay: prefersReducedMotion ? 0 : 0.25, ease: revealEase }}
       className="hero-watermark pointer-events-none absolute left-1/2 top-[1%] z-0 hidden -translate-x-1/2 whitespace-nowrap font-serif text-[clamp(9rem,17vw,15rem)] font-normal leading-[0.85] tracking-[-0.09em] lg:block"
     >
-      NIFEMI
+      {label.toUpperCase()}
     </motion.p>
   );
 }

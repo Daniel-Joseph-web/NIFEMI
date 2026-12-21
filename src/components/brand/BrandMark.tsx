@@ -19,7 +19,7 @@ export default function BrandMark() {
         />
         <path
           d="M10.5 27V12L29.5 27V12"
-          stroke="#a9c3d4"
+          stroke="var(--color-accent-light)"
           strokeOpacity="0.85"
           strokeWidth="1"
           strokeLinecap="round"

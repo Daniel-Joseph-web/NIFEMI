@@ -1,0 +1,192 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowDown, ArrowUp, Plus, Trash2, Upload } from "lucide-react";
+import type { ChangeEvent, ReactNode } from "react";
+import type { ProjectLink } from "@/types/portfolio";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { getUploadKind, PORTFOLIO_MEDIA_BUCKET } from "@/lib/media";
+
+const controlClass = "mt-2 min-h-11 w-full rounded-xl border border-[#dedbd6] bg-white px-3.5 py-2.5 text-sm text-[#242321] outline-none transition placeholder:text-[#a09c96] focus:border-[#4f6f86] focus:ring-2 focus:ring-[#4f6f86]/15";
+
+export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <label className="block text-xs font-bold text-[#34322f]">
+      {label}
+      {children}
+      {hint && <span className="mt-1.5 block text-[11px] font-medium leading-5 text-[#85817b]">{hint}</span>}
+    </label>
+  );
+}
+
+export function TextInput({
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  maxLength = 500,
+  className = "",
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  type?: string;
+  maxLength?: number;
+  className?: string;
+}) {
+  return <input type={type} maxLength={maxLength} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={`${controlClass} ${className}`} />;
+}
+
+export function TextArea({
+  value,
+  onChange,
+  placeholder,
+  rows = 4,
+  maxLength = 4_000,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  rows?: number;
+  maxLength?: number;
+}) {
+  return <textarea rows={rows} maxLength={maxLength} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={`${controlClass} min-h-0 resize-y leading-6`} />;
+}
+
+export function TextListEditor({
+  label,
+  items,
+  onChange,
+  placeholder = "Add an item",
+  singular = "item",
+}: {
+  label: string;
+  items: string[];
+  onChange: (items: string[]) => void;
+  placeholder?: string;
+  singular?: string;
+}) {
+  function move(index: number, direction: -1 | 1) {
+    const target = index + direction;
+    if (target < 0 || target >= items.length) return;
+    const next = [...items];
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next);
+  }
+
+  return (
+    <div className="rounded-2xl border border-[#e5e2de] bg-[#faf9f7] p-4 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-xs font-extrabold text-[#302e2b]">{label}</h3>
+        <button type="button" onClick={() => onChange([...items, ""])} className="inline-flex items-center gap-1.5 rounded-full border border-[#d9d5cf] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#526d80] transition-colors hover:bg-[#eaf0f3]"><Plus size={13} aria-hidden="true" />Add {singular}</button>
+      </div>
+      <div className="mt-3 grid gap-2">
+        {items.length === 0 && <p className="text-xs text-[#8d8982]">Nothing added yet.</p>}
+        {items.map((item, index) => (
+          <div key={index} className="flex items-center gap-1.5">
+            <input aria-label={`${label}, ${singular} ${index + 1}`} value={item} onChange={(event) => onChange(items.map((current, currentIndex) => currentIndex === index ? event.target.value : current))} placeholder={placeholder} maxLength={2_000} className="min-h-10 min-w-0 flex-1 rounded-lg border border-[#dedbd6] bg-white px-3 text-sm text-[#242321] outline-none focus:border-[#4f6f86]" />
+            <button type="button" aria-label={`Move ${singular} up`} disabled={index === 0} onClick={() => move(index, -1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#e0ddd8] text-[#6a6660] hover:bg-white disabled:opacity-30"><ArrowUp size={14} aria-hidden="true" /></button>
+            <button type="button" aria-label={`Move ${singular} down`} disabled={index === items.length - 1} onClick={() => move(index, 1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#e0ddd8] text-[#6a6660] hover:bg-white disabled:opacity-30"><ArrowDown size={14} aria-hidden="true" /></button>
+            <button type="button" aria-label={`Remove ${singular}`} onClick={() => onChange(items.filter((_, currentIndex) => currentIndex !== index))} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#e0ddd8] text-[#9a5b54] hover:bg-rose-50"><Trash2 size={14} aria-hidden="true" /></button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function LinkListEditor({
+  label,
+  links,
+  onChange,
+}: {
+  label: string;
+  links: ProjectLink[];
+  onChange: (links: ProjectLink[]) => void;
+}) {
+  const patch = (index: number, next: Partial<ProjectLink>) => onChange(links.map((link, currentIndex) => currentIndex === index ? { ...link, ...next } : link));
+  return (
+    <div className="rounded-2xl border border-[#e5e2de] bg-[#faf9f7] p-4 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-xs font-extrabold text-[#302e2b]">{label}</h3>
+        <button type="button" onClick={() => onChange([...links, { label: "", url: "" }])} className="inline-flex items-center gap-1.5 rounded-full border border-[#d9d5cf] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#526d80] transition-colors hover:bg-[#eaf0f3]"><Plus size={13} aria-hidden="true" />Add link</button>
+      </div>
+      <div className="mt-3 grid gap-3">
+        {links.length === 0 && <p className="text-xs text-[#8d8982]">No links yet.</p>}
+        {links.map((link, index) => (
+          <div key={index} className="grid gap-2 rounded-xl border border-[#ebe8e4] bg-white p-3 sm:grid-cols-[0.7fr_1.3fr_auto] sm:items-end">
+            <Field label={`Link label ${index + 1}`}><TextInput value={link.label} onChange={(value) => patch(index, { label: value })} placeholder="GitHub" maxLength={120} /></Field>
+            <Field label="URL"><TextInput value={link.url} onChange={(value) => patch(index, { url: value })} placeholder="https://…" maxLength={2_000} /></Field>
+            <button type="button" aria-label="Remove link" onClick={() => onChange(links.filter((_, currentIndex) => currentIndex !== index))} className="grid h-10 w-10 place-items-center rounded-lg border border-[#e0ddd8] text-[#9a5b54] hover:bg-rose-50"><Trash2 size={15} aria-hidden="true" /></button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function MediaField({
+  label,
+  value,
+  onChange,
+  kind,
+  hint,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  kind: "image" | "resume";
+  hint?: string;
+}) {
+  const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState(false);
+
+  async function upload(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setMessage("");
+    setError(false);
+    try {
+      const detectedKind = getUploadKind(file);
+      if (!detectedKind) throw new Error("Upload a JPG, PNG, WebP, AVIF, or GIF up to 8 MB, or a résumé PDF up to 20 MB.");
+      if (detectedKind !== kind) throw new Error(kind === "image" ? "Choose an image file for this field." : "Choose a PDF résumé for this field.");
+      const extension = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif", "application/pdf": "pdf" } as Record<string, string>)[file.type];
+      const path = `${kind === "resume" ? "resume" : "images"}/${crypto.randomUUID()}.${extension}`;
+      const supabase = createSupabaseBrowserClient();
+      const { error: uploadError } = await supabase.storage.from(PORTFOLIO_MEDIA_BUCKET).upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from(PORTFOLIO_MEDIA_BUCKET).getPublicUrl(path);
+      onChange(data.publicUrl);
+      setMessage("Uploaded. Save the draft to keep this URL in the content.");
+    } catch (uploadError) {
+      setError(true);
+      setMessage(uploadError instanceof Error ? uploadError.message : "Could not upload this file.");
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  return (
+    <div className="space-y-2">
+      <label htmlFor={`${id}-url`} className="block text-xs font-bold text-[#34322f]">{label}</label>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input id={`${id}-url`} value={value} onChange={(event) => onChange(event.target.value)} placeholder={kind === "resume" ? "Paste a PDF URL or upload a file" : "Paste an image URL or upload a file"} className={`${controlClass} mt-0 min-w-0 flex-1`} />
+        <input ref={inputRef} type="file" accept={kind === "resume" ? "application/pdf,.pdf" : "image/jpeg,image/png,image/webp,image/avif,image/gif"} onChange={upload} className="sr-only" aria-label={`Upload ${label.toLowerCase()}`} />
+        <button type="button" disabled={uploading} onClick={() => inputRef.current?.click()} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#d8d4ce] bg-white px-4 text-xs font-bold text-[#526d80] transition-colors hover:bg-[#eaf0f3] disabled:opacity-50"><Upload size={15} aria-hidden="true" />{uploading ? "Uploading…" : "Upload file"}</button>
+      </div>
+      {hint && <p className="text-[11px] leading-5 text-[#85817b]">{hint}</p>}
+      {message && <p role={error ? "alert" : "status"} className={`text-[11px] leading-5 ${error ? "text-rose-700" : "text-emerald-700"}`}>{message}</p>}
+      {kind === "image" && value.startsWith("https://") && (
+        <div className="relative mt-2 h-36 overflow-hidden rounded-xl border border-[#e5e2de] bg-[#f6f5f3]">
+          <Image src={value} alt="Uploaded media preview" fill unoptimized sizes="480px" className="object-contain" />
+        </div>
+      )}
+    </div>
+  );
+}

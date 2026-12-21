@@ -1,17 +1,30 @@
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Projects from "@/components/sections/Projects";
-import Skills from "@/components/sections/Skills";
-import Contact from "@/components/sections/Contact";
+import type { Metadata } from "next";
+import PortfolioRenderer from "@/components/portfolio/PortfolioRenderer";
+import { getPublishedPortfolio } from "@/lib/portfolio-repository";
 
-export default function Home() {
-  return (
-    <main id="main-content">
-      <Hero />
-      <Projects />
-      <About />
-      <Skills />
-      <Contact />
-    </main>
-  );
+export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getPublishedPortfolio();
+  return {
+    title: content.seo.title,
+    description: content.seo.description,
+    openGraph: {
+      title: content.seo.title,
+      description: content.seo.description,
+      type: "website",
+      images: content.seo.shareImage ? [content.seo.shareImage] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: content.seo.title,
+      description: content.seo.description,
+      images: content.seo.shareImage ? [content.seo.shareImage] : undefined,
+    },
+  };
+}
+
+export default async function Home() {
+  const content = await getPublishedPortfolio();
+  return <PortfolioRenderer content={content} />;
 }

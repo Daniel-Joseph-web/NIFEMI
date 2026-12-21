@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 
 const jakarta = localFont({
@@ -12,25 +11,24 @@ const jakarta = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nifemi Osadare | Embedded Systems & AI",
+  title: {
+    default: "Nifemi Osadare | Embedded Systems & AI",
+    template: "%s | Nifemi Osadare",
+  },
   description:
     "Nifemi is a Computer Engineering student exploring embedded systems, artificial intelligence, robotics, and connected devices.",
   openGraph: {
     title: "Nifemi Osadare | Embedded Systems & AI",
-    description:
-      "Exploring the space where software meets hardware.",
+    description: "Exploring the space where software meets hardware.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={jakarta.variable} data-theme="steel">
       <body className="min-h-screen font-sans antialiased">
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <Navbar />
+        <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
       </body>
     </html>
