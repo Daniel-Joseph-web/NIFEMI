@@ -46,6 +46,7 @@ body {
   --theme-display-font: Georgia, "Times New Roman", serif;
   color: var(--color-ink);
   background: var(--color-paper);
+  color-scheme: light;
 }
 
 .site-theme[data-theme="canopy"] {
@@ -75,6 +76,99 @@ body {
   --color-accent-hover: #2d3533;
   --theme-radius: 0.65rem;
   --theme-display-font: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.site-theme[data-theme="midnight"] {
+  --color-ink: #eef4f8;
+  --color-muted: #a4b3bf;
+  --color-paper: #101820;
+  --color-line: #2b3944;
+  --color-navy: #080e14;
+  --color-accent: #236082;
+  --color-accent-strong: #a4d8f0;
+  --color-accent-light: #b9e4f6;
+  --color-accent-soft: #1b2b37;
+  --color-accent-hover: #2d789e;
+  --theme-radius: 1.35rem;
+  color-scheme: dark;
+}
+
+.admin-root {
+  --admin-bg: #f7f3ef;
+  --admin-surface: #ffffff;
+  --admin-surface-soft: #f8fafb;
+  --admin-surface-hover: #eef2f5;
+  --admin-border: #e7ddd6;
+  --admin-ink: #1c1a18;
+  --admin-muted: #746d68;
+  --admin-accent: #4f6f86;
+  --admin-accent-strong: #3d5a70;
+  --admin-accent-hover: #54768d;
+  --admin-accent-soft: #e7eef2;
+  --admin-accent-border: #a7b8c3;
+  --admin-danger: #9a5b54;
+  --admin-link: #1a0dab;
+  --admin-success-soft: #edf2ef;
+  --admin-success-ink: #54775c;
+  color-scheme: light;
+  color: var(--admin-ink);
+  background: var(--admin-bg);
+}
+
+.admin-root[data-theme="canopy"] {
+  --admin-bg: #f4f3ea;
+  --admin-surface: #ffffff;
+  --admin-surface-soft: #f8f9f4;
+  --admin-surface-hover: #edf0e7;
+  --admin-border: #dcded4;
+  --admin-ink: #252b25;
+  --admin-muted: #68736a;
+  --admin-accent: #536f5d;
+  --admin-accent-strong: #3c5945;
+  --admin-accent-hover: #46634f;
+  --admin-accent-soft: #e8eee6;
+  --admin-accent-border: #a9bba9;
+  --admin-link: #315c87;
+  --admin-success-soft: #e8eee6;
+  --admin-success-ink: #3c5945;
+}
+
+.admin-root[data-theme="atelier"] {
+  --admin-bg: #f7f7f5;
+  --admin-surface: #ffffff;
+  --admin-surface-soft: #f9f9f8;
+  --admin-surface-hover: #eff0ee;
+  --admin-border: #dfdfdc;
+  --admin-ink: #202421;
+  --admin-muted: #676c68;
+  --admin-accent: #39413f;
+  --admin-accent-strong: #252b2a;
+  --admin-accent-hover: #2d3533;
+  --admin-accent-soft: #e8e9e7;
+  --admin-accent-border: #b5bdb9;
+  --admin-link: #315d8f;
+  --admin-success-soft: #e8eee9;
+  --admin-success-ink: #48614f;
+}
+
+.admin-root[data-theme="midnight"] {
+  --admin-bg: #0d151c;
+  --admin-surface: #17222b;
+  --admin-surface-soft: #1b2832;
+  --admin-surface-hover: #223441;
+  --admin-border: #2c3d49;
+  --admin-ink: #eef4f8;
+  --admin-muted: #a4b3bf;
+  --admin-accent: #265e7a;
+  --admin-accent-strong: #a4d8f0;
+  --admin-accent-hover: #2c6f8f;
+  --admin-accent-soft: #213543;
+  --admin-accent-border: #4b6f83;
+  --admin-danger: #f0a294;
+  --admin-link: #8ab4f8;
+  --admin-success-soft: #1f3a31;
+  --admin-success-ink: #a0d3b2;
+  color-scheme: dark;
 }
 
 .site-theme .font-serif,
@@ -165,6 +259,34 @@ body {
   opacity: 0.65;
 }
 
+.site-theme[data-theme="midnight"] .hero-gradient-text {
+  background-image: linear-gradient(100deg, #b9e4f6 0%, #91cce8 56%, #d3f0ff 100%);
+}
+
+.site-theme[data-theme="midnight"] .education-card,
+.site-theme[data-theme="midnight"] .project-detail-meta,
+.site-theme[data-theme="midnight"] .project-detail-link {
+  background-color: color-mix(in srgb, var(--color-paper) 88%, #ffffff 12%);
+}
+
+.site-theme[data-theme="midnight"] .focus-item-mark {
+  background-color: var(--color-paper);
+}
+
+.site-theme[data-theme="midnight"] .neumorphic-menu-button {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-paper) 88%, #ffffff), var(--color-line));
+  box-shadow: 4px 4px 8px rgb(0 0 0 / 35%), -2px -2px 6px rgb(255 255 255 / 5%), inset 1px 1px 2px rgb(255 255 255 / 7%);
+}
+
+.site-theme[data-theme="midnight"] .neumorphic-menu-button:active {
+  box-shadow: inset 3px 3px 6px rgb(0 0 0 / 25%), inset -2px -2px 5px rgb(255 255 255 / 5%);
+}
+
+.site-theme[data-theme="midnight"] .neumorphic-light-well {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-paper) 84%, #ffffff 16%), var(--color-line));
+  box-shadow: 5px 5px 11px rgb(0 0 0 / 28%), -3px -3px 8px rgb(255 255 255 / 4%), inset 1px 1px 2px rgb(255 255 255 / 5%);
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
@@ -181,35 +303,6 @@ body {
 
 .skip-link:focus {
   transform: translateY(0);
-}
-
-.neumorphic-mark {
-  position: relative;
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  flex: 0 0 auto;
-  border: 1px solid rgb(255 255 255 / 7%);
-  border-radius: 13px;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--color-accent) 42%, var(--color-navy)), var(--color-navy));
-  box-shadow:
-    6px 6px 12px rgb(0 0 0 / 35%),
-    -3px -3px 9px rgb(255 255 255 / 6%),
-    inset 1px 1px 2px rgb(255 255 255 / 9%),
-    inset -2px -2px 3px rgb(0 0 0 / 35%);
-}
-
-.neumorphic-mark::before {
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgb(255 255 255 / 5%);
-  border-radius: 9px;
-  box-shadow:
-    inset 2px 2px 3px rgb(0 0 0 / 25%),
-    inset -1px -1px 3px rgb(255 255 255 / 3%);
-  content: "";
-  pointer-events: none;
 }
 
 .neumorphic-menu-button {

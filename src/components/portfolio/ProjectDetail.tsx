@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Check, Link2 } from "lucide-react";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import PortfolioShell from "@/components/portfolio/PortfolioShell";
@@ -18,23 +19,46 @@ function DetailBlock({ title, body, index }: { title: string; body: string; inde
   );
 }
 
+function BackToWorkLink({
+  href,
+  children,
+  className,
+  livePreview,
+  onBack,
+}: {
+  href: string;
+  children: ReactNode;
+  className: string;
+  livePreview: boolean;
+  onBack?: () => void;
+}) {
+  if (livePreview && onBack) {
+    return <button type="button" onClick={onBack} className={className}>{children}</button>;
+  }
+  return <Link href={href} className={className}>{children}</Link>;
+}
+
 export default function ProjectDetail({
   content,
   project,
   preview = false,
+  livePreview = false,
+  onBackToPortfolio,
 }: {
   content: PortfolioContent;
   project: PortfolioProject;
   preview?: boolean;
+  livePreview?: boolean;
+  onBackToPortfolio?: () => void;
 }) {
   const homeHref = preview ? "/dashboard/preview" : "/";
 
   return (
-    <PortfolioShell content={content} preview={preview} homePrefix={homeHref}>
+    <PortfolioShell content={content} preview={preview} livePreview={livePreview} hideNavigation={livePreview} homePrefix={livePreview ? "" : homeHref}>
       <main id="main-content" className="bg-paper">
         <div className="mx-auto max-w-[1120px] px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-14 lg:px-12">
           <ScrollReveal>
-            <Link href={`${homeHref}#projects`} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-muted transition-colors hover:text-accent-strong"><ArrowLeft size={15} aria-hidden="true" />Back to work</Link>
+            <BackToWorkLink href={`${homeHref}#projects`} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-muted transition-colors hover:text-accent-strong" livePreview={livePreview} onBack={onBackToPortfolio}><ArrowLeft size={15} aria-hidden="true" />Back to work</BackToWorkLink>
             <div className="mt-9 flex flex-wrap items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.17em] text-accent-strong">
               {project.category && <span>{project.category}</span>}
               {project.category && project.year && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent-strong" />}
@@ -75,7 +99,7 @@ export default function ProjectDetail({
 
             <aside className="h-fit space-y-7 lg:sticky lg:top-28">
               {(project.role || project.timeline) && (
-                <div className="rounded-[var(--theme-radius)] border border-line bg-white/60 p-5">
+                <div className="project-detail-meta rounded-[var(--theme-radius)] border border-line bg-white/60 p-5">
                   {project.role && <div><p className="text-[9px] font-extrabold uppercase tracking-[0.15em] text-muted">{project.detailHeadings.role}</p><p className="mt-2 text-sm font-bold text-ink">{project.role}</p></div>}
                   {project.timeline && <div className={`${project.role ? "mt-5 border-t border-line pt-5" : ""}`}><p className="text-[9px] font-extrabold uppercase tracking-[0.15em] text-muted">{project.detailHeadings.timeline}</p><p className="mt-2 text-sm font-bold text-ink">{project.timeline}</p></div>}
                 </div>
@@ -94,7 +118,7 @@ export default function ProjectDetail({
                   <ul className="mt-3 grid gap-2">
                     {project.links.map((link, index) => (
                       <li key={`${link.label}-${index}`}>
-                        <a href={safeHref(link.url)} target={link.url.startsWith("http") ? "_blank" : undefined} rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined} className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-white/55 px-4 py-3 text-sm font-bold text-ink transition-colors hover:border-accent-strong/40 hover:text-accent-strong">
+                        <a href={safeHref(link.url)} target={link.url.startsWith("http") ? "_blank" : undefined} rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined} className="project-detail-link group flex items-center justify-between gap-3 rounded-xl border border-line bg-white/55 px-4 py-3 text-sm font-bold text-ink transition-colors hover:border-accent-strong/40 hover:text-accent-strong">
                           <span className="inline-flex items-center gap-2"><Link2 size={15} aria-hidden="true" />{link.label}</span><ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </a>
                       </li>
@@ -106,7 +130,7 @@ export default function ProjectDetail({
           </div>
 
           <ScrollReveal className="mt-12 border-t border-line pt-7 sm:mt-16">
-            <Link href={`${homeHref}#projects`} className="group inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-white transition-colors hover:bg-accent-hover"><ArrowLeft size={16} aria-hidden="true" className="transition-transform group-hover:-translate-x-1" />Back to all work</Link>
+            <BackToWorkLink href={`${homeHref}#projects`} className="group inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-extrabold text-white transition-colors hover:bg-accent-hover" livePreview={livePreview} onBack={onBackToPortfolio}><ArrowLeft size={16} aria-hidden="true" className="transition-transform group-hover:-translate-x-1" />Back to all work</BackToWorkLink>
           </ScrollReveal>
         </div>
       </main>

@@ -16,7 +16,7 @@ export default function Focus({ content }: { content: PortfolioContent }) {
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {content.focus.items.map((item, index) => (
                 <li key={`${item}-${index}`} className="flex items-center gap-3 border-t border-ink/10 py-3 text-sm font-semibold text-ink sm:text-base">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/75 text-accent-strong"><ArrowUpRight size={14} aria-hidden="true" /></span>
+                  <span className="focus-item-mark grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/75 text-accent-strong"><ArrowUpRight size={14} aria-hidden="true" /></span>
                   {item}
                 </li>
               ))}

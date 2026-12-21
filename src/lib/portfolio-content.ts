@@ -267,7 +267,7 @@ export function normalizePortfolioContent(value: unknown): PortfolioContent {
       description: text(seo.description, DEFAULT_PORTFOLIO.seo.description, 1_000),
       shareImage: text(seo.shareImage, DEFAULT_PORTFOLIO.seo.shareImage, 2_000),
     },
-    theme: source.theme === "canopy" || source.theme === "atelier" ? source.theme : "steel",
+    theme: source.theme === "canopy" || source.theme === "atelier" || source.theme === "midnight" ? source.theme : "steel",
     sections: sectionList(source.sections, DEFAULT_PORTFOLIO.sections),
   };
 }

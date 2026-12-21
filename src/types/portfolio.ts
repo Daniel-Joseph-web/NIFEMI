@@ -11,7 +11,7 @@ export const PORTFOLIO_SECTION_IDS = [
 ] as const;
 
 export type PortfolioSectionId = (typeof PORTFOLIO_SECTION_IDS)[number];
-export type ThemePresetId = "steel" | "canopy" | "atelier";
+export type ThemePresetId = "steel" | "canopy" | "atelier" | "midnight";
 
 export interface SectionSetting {
   id: PortfolioSectionId;

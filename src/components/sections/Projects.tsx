@@ -5,14 +5,31 @@ import ScrollReveal from "@/components/motion/ScrollReveal";
 import { safeHref } from "@/lib/portfolio-utils";
 import type { PortfolioContent, PortfolioProject } from "@/types/portfolio";
 
-function ProjectCard({ project, index, preview }: { project: PortfolioProject; index: number; preview: boolean }) {
+function ProjectCard({
+  project,
+  index,
+  preview,
+  livePreview,
+  onPreviewProject,
+}: {
+  project: PortfolioProject;
+  index: number;
+  preview: boolean;
+  livePreview: boolean;
+  onPreviewProject?: (slug: string) => void;
+}) {
   const href = preview
     ? `/dashboard/preview/work/${encodeURIComponent(project.slug)}`
     : `/work/${encodeURIComponent(project.slug)}`;
 
   return (
     <ScrollReveal delay={index * 0.08} amount={0.2}>
-      <Link href={href} className="project-card group block overflow-hidden rounded-[var(--theme-radius)] border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-accent-light/45 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light">
+      <Link
+        href={href}
+        prefetch={!livePreview}
+        onClick={livePreview && onPreviewProject ? (event) => { event.preventDefault(); onPreviewProject(project.slug); } : undefined}
+        className="project-card group block overflow-hidden rounded-[var(--theme-radius)] border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-accent-light/45 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
+      >
         <div className="relative aspect-[1.6] overflow-hidden bg-white/5">
           {project.coverImage ? (
             <Image src={project.coverImage} alt={project.coverAlt || project.title} fill unoptimized sizes="(max-width: 767px) 92vw, (max-width: 1199px) 45vw, 36vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" />
@@ -33,7 +50,17 @@ function ProjectCard({ project, index, preview }: { project: PortfolioProject; i
   );
 }
 
-export default function Projects({ content, preview = false }: { content: PortfolioContent; preview?: boolean }) {
+export default function Projects({
+  content,
+  preview = false,
+  livePreview = false,
+  onPreviewProject,
+}: {
+  content: PortfolioContent;
+  preview?: boolean;
+  livePreview?: boolean;
+  onPreviewProject?: (slug: string) => void;
+}) {
   const visibleProjects = content.projects.items.filter((project) => project.visible);
   const focusVisible = content.sections.some((section) => section.id === "focus" && section.visible);
 
@@ -48,7 +75,7 @@ export default function Projects({ content, preview = false }: { content: Portfo
               <h2 className="font-serif text-4xl font-normal leading-[1.04] tracking-[-0.055em] text-white sm:text-5xl lg:text-6xl">{content.projects.title}</h2>
               {content.projects.description && <p className="mt-4 text-sm leading-7 text-white/65 sm:text-base">{content.projects.description}</p>}
             </ScrollReveal>
-            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">{visibleProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} preview={preview} />)}</div>
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">{visibleProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} preview={preview} livePreview={livePreview} onPreviewProject={onPreviewProject} />)}</div>
           </>
         ) : (
           <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-20">

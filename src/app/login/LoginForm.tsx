@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, KeyRound } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import BrandMark from "@/components/brand/BrandMark";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "@firebase/auth";
 import { getFirebaseAuth } from "@/lib/firebase/client";
 import { PORTFOLIO_OWNER_EMAIL } from "@/lib/firebase/config";
@@ -66,11 +67,14 @@ export default function LoginForm({ setupWarning, initialError, nextPath }: {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-paper px-5 py-12">
+    <main className="site-theme grid min-h-screen place-items-center bg-paper px-5 py-12" data-theme="steel">
       <div className="w-full max-w-md">
         <Link href="/" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"><ArrowLeft size={15} aria-hidden="true" />Back to portfolio</Link>
         <section className="mt-7 rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_24px_70px_rgba(39,47,53,0.08)] sm:p-9">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft text-accent-strong"><KeyRound size={21} aria-hidden="true" /></span>
+          <div className="flex items-center gap-3">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft"><BrandMark className="h-10 w-10" /></span>
+            <span><span className="block text-sm font-extrabold tracking-[-0.035em] text-ink">Nifemi Studio</span><span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.15em] text-muted">Private portfolio editor</span></span>
+          </div>
           <p className="mt-7 text-[10px] font-extrabold uppercase tracking-[0.19em] text-accent-strong">Portfolio owner</p>
           <h1 className="mt-3 font-serif text-4xl font-normal tracking-[-0.055em] text-ink">Sign in to edit.</h1>
           <p className="mt-3 text-sm leading-6 text-muted">Continue with the invited Google account <strong className="text-ink">{PORTFOLIO_OWNER_EMAIL}</strong>. Only the portfolio owner can edit, preview, or publish.</p>

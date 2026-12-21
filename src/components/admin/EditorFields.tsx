@@ -8,14 +8,14 @@ import type { ProjectLink } from "@/types/portfolio";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { getUploadKind, PORTFOLIO_MEDIA_BUCKET } from "@/lib/media";
 
-const controlClass = "mt-2 min-h-11 w-full rounded-xl border border-[#dedbd6] bg-white px-3.5 py-2.5 text-sm text-[#242321] outline-none transition placeholder:text-[#a09c96] focus:border-[#4f6f86] focus:ring-2 focus:ring-[#4f6f86]/15";
+const controlClass = "mt-2 min-h-11 w-full rounded-xl border border-[var(--admin-border)] bg-[var(--admin-surface)] px-3.5 py-2.5 text-sm text-[var(--admin-ink)] outline-none transition placeholder:text-[var(--admin-muted)] focus:border-[var(--admin-accent)] focus:ring-2 focus:ring-[var(--admin-accent)]/15";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <label className="block text-xs font-bold text-[#34322f]">
+    <label className="block text-xs font-bold text-[var(--admin-ink)]">
       {label}
       {children}
-      {hint && <span className="mt-1.5 block text-[11px] font-medium leading-5 text-[#85817b]">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-[11px] font-medium leading-5 text-[var(--admin-muted)]">{hint}</span>}
     </label>
   );
 }
@@ -76,19 +76,19 @@ export function TextListEditor({
   }
 
   return (
-    <div className="rounded-2xl border border-[#e5e2de] bg-[#faf9f7] p-4 sm:p-5">
+    <div className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-surface-soft)] p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-extrabold text-[#302e2b]">{label}</h3>
-        <button type="button" onClick={() => onChange([...items, ""])} className="inline-flex items-center gap-1.5 rounded-full border border-[#d9d5cf] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#526d80] transition-colors hover:bg-[#eaf0f3]"><Plus size={13} aria-hidden="true" />Add {singular}</button>
+        <h3 className="text-xs font-extrabold text-[var(--admin-ink)]">{label}</h3>
+        <button type="button" onClick={() => onChange([...items, ""])} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--admin-border)] bg-[var(--admin-surface)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--admin-accent-strong)] transition-colors hover:bg-[var(--admin-accent-soft)]"><Plus size={13} aria-hidden="true" />Add {singular}</button>
       </div>
       <div className="mt-3 grid gap-2">
-        {items.length === 0 && <p className="text-xs text-[#8d8982]">Nothing added yet.</p>}
+        {items.length === 0 && <p className="text-xs text-[var(--admin-muted)]">Nothing added yet.</p>}
         {items.map((item, index) => (
           <div key={index} className="flex items-center gap-1.5">
-            <input aria-label={`${label}, ${singular} ${index + 1}`} value={item} onChange={(event) => onChange(items.map((current, currentIndex) => currentIndex === index ? event.target.value : current))} placeholder={placeholder} maxLength={2_000} className="min-h-10 min-w-0 flex-1 rounded-lg border border-[#dedbd6] bg-white px-3 text-sm text-[#242321] outline-none focus:border-[#4f6f86]" />
-            <button type="button" aria-label={`Move ${singular} up`} disabled={index === 0} onClick={() => move(index, -1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#e0ddd8] text-[#6a6660] hover:bg-white disabled:opacity-30"><ArrowUp size={14} aria-hidden="true" /></button>
-            <button type="button" aria-label={`Move ${singular} down`} disabled={index === items.length - 1} onClick={() => move(index, 1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#e0ddd8] text-[#6a6660] hover:bg-white disabled:opacity-30"><ArrowDown size={14} aria-hidden="true" /></button>
-            <button type="button" aria-label={`Remove ${singular}`} onClick={() => onChange(items.filter((_, currentIndex) => currentIndex !== index))} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#e0ddd8] text-[#9a5b54] hover:bg-rose-50"><Trash2 size={14} aria-hidden="true" /></button>
+            <input aria-label={`${label}, ${singular} ${index + 1}`} value={item} onChange={(event) => onChange(items.map((current, currentIndex) => currentIndex === index ? event.target.value : current))} placeholder={placeholder} maxLength={2_000} className="min-h-10 min-w-0 flex-1 rounded-lg border border-[var(--admin-border)] bg-[var(--admin-surface)] px-3 text-sm text-[var(--admin-ink)] outline-none focus:border-[var(--admin-accent)]" />
+            <button type="button" aria-label={`Move ${singular} up`} disabled={index === 0} onClick={() => move(index, -1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--admin-border)] text-[var(--admin-muted)] hover:bg-[var(--admin-surface)] disabled:opacity-30"><ArrowUp size={14} aria-hidden="true" /></button>
+            <button type="button" aria-label={`Move ${singular} down`} disabled={index === items.length - 1} onClick={() => move(index, 1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--admin-border)] text-[var(--admin-muted)] hover:bg-[var(--admin-surface)] disabled:opacity-30"><ArrowDown size={14} aria-hidden="true" /></button>
+            <button type="button" aria-label={`Remove ${singular}`} onClick={() => onChange(items.filter((_, currentIndex) => currentIndex !== index))} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--admin-border)] text-[var(--admin-danger)] hover:bg-rose-50"><Trash2 size={14} aria-hidden="true" /></button>
           </div>
         ))}
       </div>
@@ -107,18 +107,18 @@ export function LinkListEditor({
 }) {
   const patch = (index: number, next: Partial<ProjectLink>) => onChange(links.map((link, currentIndex) => currentIndex === index ? { ...link, ...next } : link));
   return (
-    <div className="rounded-2xl border border-[#e5e2de] bg-[#faf9f7] p-4 sm:p-5">
+    <div className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-surface-soft)] p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-extrabold text-[#302e2b]">{label}</h3>
-        <button type="button" onClick={() => onChange([...links, { label: "", url: "" }])} className="inline-flex items-center gap-1.5 rounded-full border border-[#d9d5cf] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#526d80] transition-colors hover:bg-[#eaf0f3]"><Plus size={13} aria-hidden="true" />Add link</button>
+        <h3 className="text-xs font-extrabold text-[var(--admin-ink)]">{label}</h3>
+        <button type="button" onClick={() => onChange([...links, { label: "", url: "" }])} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--admin-border)] bg-[var(--admin-surface)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--admin-accent-strong)] transition-colors hover:bg-[var(--admin-accent-soft)]"><Plus size={13} aria-hidden="true" />Add link</button>
       </div>
       <div className="mt-3 grid gap-3">
-        {links.length === 0 && <p className="text-xs text-[#8d8982]">No links yet.</p>}
+        {links.length === 0 && <p className="text-xs text-[var(--admin-muted)]">No links yet.</p>}
         {links.map((link, index) => (
-          <div key={index} className="grid gap-2 rounded-xl border border-[#ebe8e4] bg-white p-3 sm:grid-cols-[0.7fr_1.3fr_auto] sm:items-end">
+          <div key={index} className="grid gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-surface)] p-3 sm:grid-cols-[0.7fr_1.3fr_auto] sm:items-end">
             <Field label={`Link label ${index + 1}`}><TextInput value={link.label} onChange={(value) => patch(index, { label: value })} placeholder="GitHub" maxLength={120} /></Field>
             <Field label="URL"><TextInput value={link.url} onChange={(value) => patch(index, { url: value })} placeholder="https://…" maxLength={2_000} /></Field>
-            <button type="button" aria-label="Remove link" onClick={() => onChange(links.filter((_, currentIndex) => currentIndex !== index))} className="grid h-10 w-10 place-items-center rounded-lg border border-[#e0ddd8] text-[#9a5b54] hover:bg-rose-50"><Trash2 size={15} aria-hidden="true" /></button>
+            <button type="button" aria-label="Remove link" onClick={() => onChange(links.filter((_, currentIndex) => currentIndex !== index))} className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--admin-border)] text-[var(--admin-danger)] hover:bg-rose-50"><Trash2 size={15} aria-hidden="true" /></button>
           </div>
         ))}
       </div>
@@ -186,16 +186,16 @@ export function MediaField({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={`${id}-url`} className="block text-xs font-bold text-[#34322f]">{label}</label>
+      <label htmlFor={`${id}-url`} className="block text-xs font-bold text-[var(--admin-ink)]">{label}</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input id={`${id}-url`} value={value} onChange={(event) => onChange(event.target.value)} placeholder={kind === "resume" ? "Paste a PDF URL or upload a file" : "Paste an image URL or upload a file"} className={`${controlClass} mt-0 min-w-0 flex-1`} />
         <input ref={inputRef} type="file" accept={kind === "resume" ? "application/pdf,.pdf" : "image/jpeg,image/png,image/webp,image/avif,image/gif"} onChange={upload} className="sr-only" aria-label={`Upload ${label.toLowerCase()}`} />
-        <button type="button" disabled={uploading} onClick={() => inputRef.current?.click()} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#d8d4ce] bg-white px-4 text-xs font-bold text-[#526d80] transition-colors hover:bg-[#eaf0f3] disabled:opacity-50"><Upload size={15} aria-hidden="true" />{uploading ? "Uploading…" : "Upload file"}</button>
+        <button type="button" disabled={uploading} onClick={() => inputRef.current?.click()} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-surface)] px-4 text-xs font-bold text-[var(--admin-accent-strong)] transition-colors hover:bg-[var(--admin-accent-soft)] disabled:opacity-50"><Upload size={15} aria-hidden="true" />{uploading ? "Uploading…" : "Upload file"}</button>
       </div>
-      {hint && <p className="text-[11px] leading-5 text-[#85817b]">{hint}</p>}
+      {hint && <p className="text-[11px] leading-5 text-[var(--admin-muted)]">{hint}</p>}
       {message && <p role={error ? "alert" : "status"} className={`text-[11px] leading-5 ${error ? "text-rose-700" : "text-emerald-700"}`}>{message}</p>}
       {kind === "image" && value.startsWith("https://") && (
-        <div className="relative mt-2 h-36 overflow-hidden rounded-xl border border-[#e5e2de] bg-[#f6f5f3]">
+        <div className="relative mt-2 h-36 overflow-hidden rounded-xl border border-[var(--admin-border)] bg-[var(--admin-surface-hover)]">
           <Image src={value} alt="Uploaded media preview" fill unoptimized sizes="480px" className="object-contain" />
         </div>
       )}
