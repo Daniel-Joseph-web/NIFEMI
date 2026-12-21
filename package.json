@@ -31,7 +31,10 @@
     "typescript": "^5"
   },
   "overrides": {
-    "@firebase/database-types": "1.0.22"
+    "@firebase/database-types": "1.0.22",
+    "firebase-admin": {
+      "jwks-rsa": "3.2.2"
+    }
   },
   "engines": {
     "node": ">=22.0.0"
