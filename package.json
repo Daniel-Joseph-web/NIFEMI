@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "firebase:grant-owner": "node --env-file=.env.local scripts/grant-firebase-owner-role.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "@firebase/app": "^0.13.2",

@@ -1,5 +1,4 @@
 export const PORTFOLIO_OWNER_EMAIL = "nifemiosadare26@gmail.com";
-export const PORTFOLIO_ADMIN_ROLE = "portfolio_admin";
 export const FIREBASE_SESSION_COOKIE = "portfolio_admin_session";
 export const FIREBASE_SESSION_DURATION_MS = 5 * 24 * 60 * 60 * 1000;
 
@@ -23,12 +22,12 @@ export function getFirebaseWebConfig(): FirebaseWebConfig | null {
 export function isPortfolioOwner(identity: {
   email?: string | null;
   email_verified?: boolean;
-  role?: unknown;
+  firebase?: { sign_in_provider?: string };
 } | null | undefined): boolean {
   return Boolean(
     identity?.email &&
     identity.email.toLowerCase() === PORTFOLIO_OWNER_EMAIL.toLowerCase() &&
     identity.email_verified === true &&
-    identity.role === PORTFOLIO_ADMIN_ROLE,
+    identity.firebase?.sign_in_provider === "google.com",
   );
 }

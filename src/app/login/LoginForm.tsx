@@ -76,7 +76,7 @@ export default function LoginForm({ setupWarning, initialError, nextPath }: {
           <p className="mt-3 text-sm leading-6 text-muted">Continue with the invited Google account <strong className="text-ink">{PORTFOLIO_OWNER_EMAIL}</strong>. Only the portfolio owner can edit, preview, or publish.</p>
 
           {setupWarning && <p role="status" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900">Firebase Authentication or the server-side Supabase connection is not configured for this deployment yet.</p>}
-          {initialError === "owner" && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm leading-6 text-rose-800">This Google account has not been granted portfolio-owner access.</p>}
+          {initialError === "owner" && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm leading-6 text-rose-800">Sign in with the verified Google account shown above for portfolio-owner access.</p>}
           {initialError === "session" && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm leading-6 text-rose-800">Google sign-in could not be completed. Check the Firebase configuration and try again.</p>}
           {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm leading-6 text-rose-800">{error}</p>}
 

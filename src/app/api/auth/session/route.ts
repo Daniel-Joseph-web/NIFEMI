@@ -24,7 +24,9 @@ export async function POST(request: Request) {
     const auth = getFirebaseAdminAuth();
     const identity = await auth.verifyIdToken(body.idToken, true);
     if (!isPortfolioOwner(identity)) {
-      return NextResponse.json({ error: "This Google account has not been granted portfolio owner access." }, { status: 403 });
+      return NextResponse.json({
+        error: "Use the verified Google account shown above for portfolio-owner access.",
+      }, { status: 403 });
     }
 
     const sessionCookie = await auth.createSessionCookie(body.idToken, {

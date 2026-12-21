@@ -14,14 +14,14 @@ Open [http://localhost:3000](http://localhost:3000). The typed fallback content 
 
 ## Content studio
 
-- Visit `/login` and continue with the invited Google account `nifemiosadare26@gmail.com`. There is no public CMS sign-up; only that verified email with the Firebase `portfolio_admin` custom claim can access the editor.
+- Visit `/login` and continue with the verified Google account `nifemiosadare26@gmail.com`. There is no public CMS sign-up; the server grants an editor session only to that exact email after verifying the Google sign-in provider and Firebase ID token's `email_verified` claim. No Firebase custom role claim or manual owner bootstrap is required.
 - `/dashboard` lets the owner edit the homepage/profile, About, education, focus areas, skills, process, real project cards and detail stories, résumé/media, contact/social links, section visibility/order, preset themes, and SEO.
 - **Preview** saves the draft first. Draft previews (including project detail previews) are private and excluded from indexing.
 - **Publish** copies the saved draft to the public snapshot. Unsaved edits never change the public site.
 - Project entries are authored by the owner; the initial database seed intentionally contains no fictional/sample project cards.
 - Media uploads accept JPG, PNG, WebP, AVIF, GIF (up to 8 MB) and résumé PDFs (up to 20 MB). The server checks the Firebase session and creates a short-lived, single-use Supabase Storage upload URL; the file then uploads directly from the browser. The Storage bucket is public-read, so uploaded assets can be accessed by anyone with the URL immediately after upload, even before the portfolio content is published. Upload only media intended for public access.
 
-## Authentication and owner bootstrap
+## Authentication and owner access
 
 The website uses Firebase Authentication's Google provider for sign-in. Supabase Auth is not used by the web app, and Supabase public signup can remain disabled. Google sign-in on Firebase's standard provider is generally available without a paid plan for a single-owner site; do not enable phone/SMS authentication or upgrade a project solely because a generic billing prompt appeared. If the console blocks the Google provider itself, identify the exact Firebase screen/feature before enabling billing.
 
@@ -29,16 +29,10 @@ The website uses Firebase Authentication's Google provider for sign-in. Supabase
 2. In Firebase project settings, create a service-account key for the Firebase Admin SDK. Keep it private. Set `FIREBASE_ADMIN_PROJECT_ID`, `FIREBASE_ADMIN_CLIENT_EMAIL`, and `FIREBASE_ADMIN_PRIVATE_KEY` in `.env.local` and as server-only Vercel environment variables. The private key may be stored with escaped `\n` line breaks; the app converts those to newlines. Never use a `NEXT_PUBLIC_` prefix for these values or commit the downloaded JSON key.
 3. Keep the existing public Supabase variables (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). Also set `SUPABASE_SERVICE_ROLE_KEY` as a **server-only** Vercel variable and locally in `.env.local`. The server verifies Firebase before it uses this key for draft/publish operations or to mint upload URLs. The service-role key bypasses Supabase RLS, so it must never reach browser code, client props, or public source control.
 4. Ensure the Supabase project still has the `portfolio_cms` migration applied and public signup disabled. No Supabase Google provider or Supabase Auth owner account is needed for this Firebase setup. Published reads remain public through the publishable key; drafts are accessed only through Firebase-guarded server routes.
-5. After the Firebase project and local environment are configured, visit `/login` once with the owner Google account. The first login creates its Firebase Auth user but is intentionally denied until the owner claim is granted. Then run:
-
-   ```bash
-   npm run firebase:grant-owner
-   ```
-
-   The script reads the Firebase Admin credentials from `.env.local`, checks for the exact verified owner email, grants only the `portfolio_admin` custom claim, and revokes prior refresh tokens. Sign in again to receive the claim. To revoke the role later, run `npm run firebase:grant-owner -- --revoke`.
+5. Once Firebase is configured, sign in at `/login` with the owner Google account. The server verifies a Google-provider Firebase ID token and automatically recognizes only the exact, email-verified owner address defined in `PORTFOLIO_OWNER_EMAIL`. No Firebase custom role claim or one-time bootstrap is required. Sign-ins from any other email or provider are denied.
 6. Add all required variables to the Vercel project for Production, Preview, and Development, then deploy the branch. Do not paste Firebase private keys or the Supabase service-role key into chat or source files.
 
-Firebase may create an unprivileged Firebase Auth user record if someone attempts Google sign-in, but there is no registration flow in the site and no one other than the exact verified owner with the administrator claim can obtain the CMS session or read/change drafts.
+Firebase may create an unprivileged Auth user record after a Google sign-in, but there is no public CMS signup flow. Only the exact verified owner email can obtain the CMS session or read/change drafts.
 
 ## Environment variables
 
@@ -60,7 +54,7 @@ FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE K
 SUPABASE_SERVICE_ROLE_KEY=...
 ```
 
-The existing Vercel project already has the three public Supabase/site values configured. The Firebase values and the two server-only credentials still need to be added before the Firebase sign-in flow can run.
+Configure these values in Vercel for each deployment environment and in `.env.local` for local development. Keep the Firebase Admin private key and Supabase service-role key server-only.
 
 ## Supabase setup
 
