@@ -84,7 +84,7 @@ export default function LoginForm({ setupWarning, initialError, nextPath }: {
             <GoogleMark />{busy ? "Opening Google…" : "Continue with Google"}
           </button>
 
-          <p className="mt-6 border-t border-line pt-5 text-xs leading-5 text-muted">No public CMS sign-up. Firebase sign-in is accepted only for the verified owner account after the portfolio role is granted.</p>
+          <p className="mt-6 border-t border-line pt-5 text-xs leading-5 text-muted">No public CMS sign-up. Google sign-in is accepted only for the verified portfolio-owner account shown above.</p>
         </section>
         <p className="text-center text-[9px] font-bold uppercase tracking-[0.16em] text-muted">Private content studio</p>
       </div>
