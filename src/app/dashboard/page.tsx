@@ -5,8 +5,6 @@ import { requirePortfolioAdminPage } from "@/lib/admin-auth";
 import { DEFAULT_PORTFOLIO } from "@/data/default-portfolio";
 import { normalizePortfolioContent } from "@/lib/portfolio-content";
 
-export const instant = false;
-
 export const metadata: Metadata = {
   title: "Portfolio content studio",
   robots: { index: false, follow: false },

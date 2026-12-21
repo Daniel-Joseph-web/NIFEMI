@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import PortfolioRenderer from "@/components/portfolio/PortfolioRenderer";
 import { getPublishedPortfolio } from "@/lib/portfolio-repository";
 
-export const instant = false;
-
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getPublishedPortfolio();
   return {

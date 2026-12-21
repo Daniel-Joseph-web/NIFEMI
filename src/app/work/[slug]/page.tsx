@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import ProjectDetail from "@/components/portfolio/ProjectDetail";
 import { getPublishedPortfolio } from "@/lib/portfolio-repository";
 
-export const instant = false;
-
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {

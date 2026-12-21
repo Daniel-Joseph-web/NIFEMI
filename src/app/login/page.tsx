@@ -4,8 +4,6 @@ import { getFirebaseWebConfig } from "@/lib/firebase/config";
 import { hasFirebaseAdminConfig } from "@/lib/firebase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/admin";
 
-export const instant = false;
-
 export const metadata: Metadata = {
   title: "Owner sign in",
   robots: { index: false, follow: false },

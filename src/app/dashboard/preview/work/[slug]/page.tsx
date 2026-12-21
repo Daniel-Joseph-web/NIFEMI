@@ -6,7 +6,6 @@ import { requirePortfolioAdminPage } from "@/lib/admin-auth";
 import { DEFAULT_PORTFOLIO } from "@/data/default-portfolio";
 import { normalizePortfolioContent } from "@/lib/portfolio-content";
 
-export const instant = false;
 export const metadata: Metadata = { title: "Draft project preview", robots: { index: false, follow: false } };
 
 type PreviewProjectPageProps = { params: Promise<{ slug: string }> };
