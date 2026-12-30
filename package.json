@@ -9,6 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@firebase/app": "^0.13.2",
+    "@firebase/auth": "^1.10.8",
+    "@supabase/supabase-js": "^2.120.1",
+    "firebase-admin": "^14.7.0",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^1.75.0",
     "next": "16.4.6",
     "react": "19.3.0",
@@ -23,5 +28,14 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@firebase/database-types": "1.0.22",
+    "firebase-admin": {
+      "jwks-rsa": "3.2.2"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }
