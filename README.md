@@ -1,87 +1,94 @@
-# Nifemi Osadare — Portfolio & Content Studio
+# Nifemi Osadare — Personal Portfolio
 
-A responsive portfolio for Nifemi, backed by a private owner-only content studio. The public site reads the published content snapshot from Supabase; owner edits stay in a private draft until they are previewed and published. Firebase Authentication handles Google sign-in, while Supabase continues to provide Postgres and Storage.
+A responsive personal portfolio for **Nifemi Osadare**, a Computer Engineering student exploring embedded systems, artificial intelligence, robotics, and connected devices. The site pairs a public portfolio with a private, owner-only content studio so the content can grow alongside the work.
 
-## Getting started
+**Live site:** [nifemi-livid.vercel.app](https://nifemi-livid.vercel.app) · **Source code:** [github.com/Daniel-Joseph-web/NIFEMI](https://github.com/Daniel-Joseph-web/NIFEMI)
+
+## About the project
+
+This project gives Nifemi a polished place to introduce engineering interests, share a learning journey, and publish project write-ups as they are ready. The public experience is designed to feel personal and editorial, while the content studio makes it possible to update portfolio content without editing application code.
+
+## Features
+
+- Responsive portfolio with profile, about, education, areas of focus, toolkit, learning process, work, and contact sections, plus an optional résumé section.
+- CMS support for project entries with dedicated detail pages, image galleries, technologies, and external links.
+- Four visual themes: **Steel**, **Canopy**, **Atelier**, and **Midnight**.
+- Private content studio for editing portfolio sections, projects, theme, media, and SEO details.
+- Live preview of unsaved edits, so changes can be reviewed before saving a draft or publishing.
+- Separate draft and published content: public visitors see the published snapshot, not work in progress.
+- Owner-only Google sign-in verified on the server; there is no public CMS sign-up.
+- Shared logo, self-hosted Plus Jakarta Sans font, and page-specific metadata.
+
+> The initial content intentionally contains no fictional project cards. Add real project write-ups through the content studio when they are ready.
+
+## Tech stack
+
+| Technology | Role |
+|---|---|
+| Next.js 16 (App Router) | Application framework, routes, and page metadata |
+| React 19 | User interface and interactive previews |
+| TypeScript | Type-safe components and portfolio content |
+| Tailwind CSS 4 and custom CSS | Responsive styling and theme variables |
+| Supabase | PostgreSQL content storage and media storage |
+| Firebase Authentication and Admin SDK | Google sign-in and server-side owner/session verification |
+| Framer Motion | Interface and scroll animations |
+| Plus Jakarta Sans | Self-hosted typography |
+
+## Run locally
+
+**Requirements:** Node.js 22 or newer and npm.
 
 ```bash
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The typed fallback content in `src/data/default-portfolio.ts` keeps the local public site useful if Supabase's public environment variables are not set. The live site reads its published record when Supabase is configured.
+Open [http://localhost:3000](http://localhost:3000). Without Supabase configuration, the public site uses typed fallback content from `src/data/default-portfolio.ts`.
 
-## Content studio
+### Run the content studio
 
-- Visit `/login` and continue with the verified Google account `nifemiosadare26@gmail.com`. There is no public CMS sign-up; the server grants an editor session only to that exact email after verifying the Google sign-in provider and Firebase ID token's `email_verified` claim. No Firebase custom role claim or manual owner bootstrap is required.
-- `/dashboard` lets the owner edit the homepage/profile, About, education, focus areas, skills, process, real project cards and detail stories, résumé/media, contact/social links, section visibility/order, preset themes, and SEO.
-- **Preview** saves the draft first. Draft previews (including project detail previews) are private and excluded from indexing.
-- **Publish** copies the saved draft to the public snapshot. Unsaved edits never change the public site.
-- Project entries are authored by the owner; the initial database seed intentionally contains no fictional/sample project cards.
-- Media uploads accept JPG, PNG, WebP, AVIF, GIF (up to 8 MB) and résumé PDFs (up to 20 MB). The server checks the Firebase session and creates a short-lived, single-use Supabase Storage upload URL; the file then uploads directly from the browser. The Storage bucket is public-read, so uploaded assets can be accessed by anyone with the URL immediately after upload, even before the portfolio content is published. Upload only media intended for public access.
+The CMS needs a configured Firebase project and Supabase project. To set it up locally:
 
-## Authentication and owner access
+1. Copy `.env.example` to `.env.local` and replace the example values with your project configuration.
+2. Apply `supabase/migrations/20261220000100_portfolio_cms.sql` to the Supabase project.
+3. Enable Google as a Firebase Authentication provider and add your local and production domains to Firebase's authorized domains.
+4. Configure the single allowed owner email in `src/lib/firebase/config.ts`. Only a verified Google sign-in for that account can access the dashboard.
+5. Set the Firebase Admin and Supabase service-role credentials in `.env.local` and the deployment environment. Keep these server-side: never add a `NEXT_PUBLIC_` prefix, commit them, or expose them to browser code.
 
-The website uses Firebase Authentication's Google provider for sign-in. Supabase Auth is not used by the web app, and Supabase public signup can remain disabled. Google sign-in on Firebase's standard provider is generally available without a paid plan for a single-owner site; do not enable phone/SMS authentication or upgrade a project solely because a generic billing prompt appeared. If the console blocks the Google provider itself, identify the exact Firebase screen/feature before enabling billing.
-
-1. In Firebase Console, create or select a project, then go to **Authentication → Sign-in method** and enable **Google**. Add `localhost` and the production site domain to **Authentication → Settings → Authorized domains**. Register a Firebase Web app and copy its API key, auth domain, project ID, and app ID into the `NEXT_PUBLIC_FIREBASE_*` values in `.env.local` and the Vercel project.
-2. In Firebase project settings, create a service-account key for the Firebase Admin SDK. Keep it private. Set `FIREBASE_ADMIN_PROJECT_ID`, `FIREBASE_ADMIN_CLIENT_EMAIL`, and `FIREBASE_ADMIN_PRIVATE_KEY` in `.env.local` and as server-only Vercel environment variables. The private key may be stored with escaped `\n` line breaks; the app converts those to newlines. Never use a `NEXT_PUBLIC_` prefix for these values or commit the downloaded JSON key.
-3. Keep the existing public Supabase variables (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). Also set `SUPABASE_SERVICE_ROLE_KEY` as a **server-only** Vercel variable and locally in `.env.local`. The server verifies Firebase before it uses this key for draft/publish operations or to mint upload URLs. The service-role key bypasses Supabase RLS, so it must never reach browser code, client props, or public source control.
-4. Ensure the Supabase project still has the `portfolio_cms` migration applied and public signup disabled. No Supabase Google provider or Supabase Auth owner account is needed for this Firebase setup. Published reads remain public through the publishable key; drafts are accessed only through Firebase-guarded server routes.
-5. Once Firebase is configured, sign in at `/login` with the owner Google account. The server verifies a Google-provider Firebase ID token and automatically recognizes only the exact, email-verified owner address defined in `PORTFOLIO_OWNER_EMAIL`. No Firebase custom role claim or one-time bootstrap is required. Sign-ins from any other email or provider are denied.
-6. Add all required variables to the Vercel project for Production, Preview, and Development, then deploy the branch. Do not paste Firebase private keys or the Supabase service-role key into chat or source files.
-
-Firebase may create an unprivileged Auth user record after a Google sign-in, but there is no public CMS signup flow. Only the exact verified owner email can obtain the CMS session or read/change drafts.
-
-## Environment variables
-
-Public client configuration and server-only secrets:
-
-```text
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-NEXT_PUBLIC_SITE_URL=https://nifemi-livid.vercel.app
-
-NEXT_PUBLIC_FIREBASE_API_KEY=...
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project-id.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id
-NEXT_PUBLIC_FIREBASE_APP_ID=...
-
-FIREBASE_ADMIN_PROJECT_ID=your-project-id
-FIREBASE_ADMIN_CLIENT_EMAIL=...
-FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
-SUPABASE_SERVICE_ROLE_KEY=...
-```
-
-Configure these values in Vercel for each deployment environment and in `.env.local` for local development. Keep the Firebase Admin private key and Supabase service-role key server-only.
-
-## Supabase setup
-
-The connected Supabase project is `nifemi-portfolio-cms` (ref `wghzgwjfpvygvbkfdcdb`, EU Central). Its schema, RLS policies, public media bucket, and initial draft/published records are defined in `supabase/migrations/20261220000100_portfolio_cms.sql`.
-
-Public portfolio reads use the publishable key. The Firebase-verified Next.js server uses the private service-role key for CMS operations; never expose that key to the browser. The existing database RLS policies continue to deny anonymous access to drafts and permit public reads only for the published snapshot.
+The portfolio's media bucket is public-read so published images can load on the public site. Uploaded files may be accessible to anyone with their URL; only upload assets intended for public use.
 
 ## Useful commands
 
 ```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-npm run start
+npm run dev          # Start the local development server
+npm run lint         # Run ESLint
+npx tsc --noEmit     # Check TypeScript types
+npm run build        # Create a production build
+npm run start        # Serve the production build locally
 ```
 
 ## Project structure
 
-- `src/data/default-portfolio.ts` — typed fallback content and initial content shape.
-- `src/types/portfolio.ts` — content schema for the full public portfolio.
-- `src/components/sections/` — animated, data-driven public sections.
-- `src/components/admin/AdminDashboard.tsx` — owner content studio.
-- `src/app/dashboard/preview/` — owner-only draft and project-detail previews.
-- `src/lib/portfolio-repository.ts` — published-content reads.
-- `src/lib/firebase/` — Firebase browser setup, server verification, owner policy, and session settings.
-- `src/lib/supabase/` — public and server-only Supabase clients.
-- `src/app/api/auth/session/` — exchanges an owner Firebase ID token for a secure HTTP-only session cookie.
-- `src/app/api/admin/` — Firebase-guarded draft, publish, and signed-upload endpoints.
-- `supabase/migrations/` — database, RLS, storage, and seed migration.
-- `src/app/fonts/` — locally hosted Plus Jakarta Sans font and its SIL Open Font License.
+```text
+public/images/                 Portfolio imagery and logo
+src/app/                       Next.js routes, metadata, icons, and global styles
+src/components/admin/           Private content studio and editor fields
+src/components/brand/           Shared brand mark and social icons
+src/components/layout/          Site navigation
+src/components/motion/          Animation and scroll-reveal components
+src/components/portfolio/       Portfolio renderer, project pages, and live preview
+src/components/sections/        Public portfolio sections
+src/data/default-portfolio.ts   Typed fallback portfolio content
+src/lib/firebase/               Firebase client and server authentication
+src/lib/supabase/               Supabase clients and configuration
+src/types/portfolio.ts          Portfolio content types and theme presets
+supabase/migrations/            CMS schema, access policies, and seed data
+```
+
+## Developer
+
+**Joseph Daniel** — Computer Engineering | Web Development | Embedded Systems | IoT · GitHub: [@Daniel-Joseph-web](https://github.com/Daniel-Joseph-web)
+
+## License and assets
+
+No project-wide open-source license has been added yet, so reuse of the portfolio source code and assets is not granted by this README. The bundled Plus Jakarta Sans font is separately licensed under the SIL Open Font License 1.1; see [`src/app/fonts/OFL.txt`](src/app/fonts/OFL.txt).
