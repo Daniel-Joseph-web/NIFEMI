@@ -15,9 +15,12 @@ export default function Hero({ content }: { content: PortfolioContent }) {
   return (
     <section id="home" className="hero-editorial relative isolate scroll-mt-20 overflow-hidden text-ink">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between gap-4 border-b border-ink/10 py-4 text-[9px] font-extrabold uppercase tracking-[0.17em] text-muted sm:py-5 sm:text-[10px] sm:tracking-[0.2em]">
+        <div className="hero-meta-bar flex items-center justify-between gap-4 border-b border-ink/10 py-4 text-[9px] font-extrabold uppercase tracking-[0.17em] text-muted sm:py-5 sm:text-[10px] sm:tracking-[0.2em]">
           <p>{profile.role}</p>
-          <p className="text-right">{profile.status}</p>
+          <p className="hero-meta-status inline-flex items-center gap-2.5 text-right">
+            <span aria-hidden="true" className="hero-status-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent-strong" />
+            {profile.status}
+          </p>
         </div>
 
         <div className="relative grid items-center gap-1 py-8 sm:gap-4 sm:py-10 lg:min-h-[min(780px,calc(100svh-124px))] lg:grid-cols-[0.88fr_1.12fr] lg:gap-0 lg:py-4">

@@ -1,5 +1,7 @@
 # Nifemi Osadare — Personal Portfolio
 
+![Screenshot of Nifemi's portfolio introduction, featuring the hero headline and portrait](docs/screenshots/portfolio-intro.png)
+
 A responsive personal portfolio for **Nifemi Osadare**, a Computer Engineering student exploring embedded systems, artificial intelligence, robotics, and connected devices. The site pairs a public portfolio with a private, owner-only content studio so the content can grow alongside the work.
 
 **Live site:** [nifemi-livid.vercel.app](https://nifemi-livid.vercel.app) · **Source code:** [github.com/Daniel-Joseph-web/NIFEMI](https://github.com/Daniel-Joseph-web/NIFEMI)

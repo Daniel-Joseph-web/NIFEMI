@@ -42,11 +42,11 @@ export default function Navbar({ content, homePrefix = "" }: { content: Portfoli
         </Link>
 
         <div className="hidden items-center gap-6 md:flex lg:gap-8">
-          {links.map((section) => <Link key={section.id} href={hrefFor(section.id)} className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/65 transition-colors hover:text-ink focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong">{section.label}</Link>)}
+          {links.map((section) => <Link key={section.id} href={hrefFor(section.id)} className="portfolio-nav-link text-[11px] font-bold uppercase tracking-[0.12em] text-ink/65 transition-colors hover:text-ink focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong">{section.label}</Link>)}
           {contactVisible && <Link href={hrefFor("contact")} className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors hover:border-accent hover:bg-accent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong">{contactLabel} <ArrowUpRight size={14} aria-hidden="true" /></Link>}
         </div>
 
-        <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation menu" : "Open navigation menu"} className="neumorphic-menu-button inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong md:hidden">
+        <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation menu" : "Open navigation menu"} className="neumorphic-menu-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong md:hidden">
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
       </nav>

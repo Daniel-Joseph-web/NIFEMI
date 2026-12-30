@@ -356,6 +356,96 @@ a:hover .social-logo {
   transform: translateY(-1px);
 }
 
+.site-theme {
+  min-height: 100vh;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.site-theme > header {
+  border-color: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  background-color: color-mix(in srgb, var(--color-paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+.site-theme[data-theme="midnight"] > header {
+  box-shadow: 0 10px 34px rgb(0 0 0 / 18%);
+}
+
+.portfolio-nav-link {
+  position: relative;
+  padding-block: 0.4rem;
+}
+
+.portfolio-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.08rem;
+  left: 0;
+  height: 1px;
+  background: var(--color-accent-strong);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-nav-link:hover::after,
+.portfolio-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.hero-meta-bar {
+  border-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.hero-meta-status {
+  color: var(--color-accent-strong);
+}
+
+.hero-status-dot {
+  background-color: var(--color-accent-strong);
+  box-shadow: 0 0 0 0.22rem color-mix(in srgb, var(--color-accent-strong) 12%, transparent);
+}
+
+.education-card {
+  background-color: color-mix(in srgb, var(--color-paper) 78%, #ffffff 22%);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-ink) 5%, transparent);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+}
+
+.project-card {
+  box-shadow: 0 18px 48px rgb(0 0 0 / 10%);
+}
+
+.site-theme[data-theme="midnight"] .education-card {
+  background-color: color-mix(in srgb, var(--color-paper) 85%, #ffffff 15%);
+  box-shadow: 0 16px 36px rgb(0 0 0 / 22%);
+}
+
+.site-theme[data-theme="midnight"] .project-card {
+  box-shadow: 0 20px 52px rgb(0 0 0 / 25%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .education-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--color-accent-strong) 28%, var(--color-line));
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--color-ink) 9%, transparent);
+  }
+
+  .project-card:hover {
+    box-shadow: 0 24px 58px rgb(0 0 0 / 18%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
